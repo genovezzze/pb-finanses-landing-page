@@ -1,10 +1,11 @@
 'use client'
 import { useEffect, useState, type FormEvent } from 'react'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 
 export default function FloatingContact() {
   const c = useTranslations('contact')
   const form = useTranslations('contact.form')
+  const en = useLocale() === 'en'
   const [show, setShow] = useState(false)
   const [dismissed, setDismissed] = useState(false)
   const [submitted, setSubmitted] = useState(false)
@@ -47,8 +48,10 @@ export default function FloatingContact() {
     const email = String(data.get('email') || '')
     const message = String(data.get('message') || '')
 
-    const subject = `Pieprasījums no ${name || 'mājaslapas'}`
-    const body = [`Vārds: ${name}`, `E-pasts: ${email}`, '', message].join('\n')
+    const subject = en
+      ? `Enquiry from ${name || 'the website'}`
+      : `Pieprasījums no ${name || 'mājaslapas'}`
+    const body = [`${en ? 'Name' : 'Vārds'}: ${name}`, `${en ? 'Email' : 'E-pasts'}: ${email}`, '', message].join('\n')
     window.location.href = `mailto:${c('email')}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
     setSubmitted(true)
   }
@@ -114,7 +117,7 @@ export default function FloatingContact() {
           background: var(--color-canvas-white);
           border: 1px solid var(--color-parchment-rule);
           border-top: 3px solid var(--color-gilt);
-          border-radius: 18px;
+          border-radius: 8px;
           box-shadow: 0 34px 70px -26px rgba(12,10,7,0.42);
           padding: 26px 26px 28px;
           opacity: 0;
@@ -173,7 +176,7 @@ export default function FloatingContact() {
           width: 100%;
           background: var(--color-canvas-white);
           border: 1px solid var(--color-parchment-rule);
-          border-radius: 10px;
+          border-radius: 8px;
           padding: 12px 14px;
           font-family: var(--font-body);
           font-size: 14px;
@@ -202,7 +205,7 @@ export default function FloatingContact() {
           border: none;
           cursor: pointer;
           padding: 13px 18px;
-          border-radius: 10px;
+          border-radius: 8px;
           box-shadow: 0 8px 18px -8px rgba(35,110,116,0.55);
           transition: transform 0.22s cubic-bezier(0.22,1,0.36,1), box-shadow 0.22s ease;
         }

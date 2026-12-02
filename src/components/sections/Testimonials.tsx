@@ -1,11 +1,13 @@
 'use client'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Testimonial } from '@/components/ui/testimonials-columns-1'
+import { blurFor } from '@/lib/blur'
 
 export default function Testimonials({ compact = false }: { compact?: boolean }) {
   const t = useTranslations('testimonials')
+  const en = useLocale() === 'en'
   const items = t.raw('items') as Testimonial[]
 
   const trackRef = useRef<HTMLDivElement>(null)
@@ -61,7 +63,7 @@ export default function Testimonials({ compact = false }: { compact?: boolean })
               <button
                 type="button"
                 className="testimonials-arrow"
-                aria-label="Iepriekšējā"
+                aria-label={en ? 'Previous' : 'Iepriekšējā'}
                 onClick={() => scrollByCards(-1)}
                 disabled={!canPrev}
               >
@@ -72,7 +74,7 @@ export default function Testimonials({ compact = false }: { compact?: boolean })
               <button
                 type="button"
                 className="testimonials-arrow"
-                aria-label="Nākamā"
+                aria-label={en ? 'Next' : 'Nākamā'}
                 onClick={() => scrollByCards(1)}
                 disabled={!canNext}
               >
@@ -93,7 +95,7 @@ export default function Testimonials({ compact = false }: { compact?: boolean })
                 <div className="testimonial-author">
                   {photo ? (
                     <Image
-                      src={photo}
+                      src={photo} {...blurFor(photo)}
                       alt={name}
                       width={48}
                       height={48}
@@ -193,14 +195,12 @@ export default function Testimonials({ compact = false }: { compact?: boolean })
           padding: 40px 38px;
           overflow: hidden;
           border: 1px solid var(--color-parchment-rule);
-          border-radius: 22px;
+          border-radius: 8px;
           background: var(--color-canvas-white);
-          box-shadow: 0 16px 36px -24px rgba(12, 10, 7, 0.28);
-          transition: transform .35s cubic-bezier(.16,1,.3,1), box-shadow .35s ease;
+          transition: transform .35s cubic-bezier(.16,1,.3,1);
         }
         .testimonial-card:hover {
           transform: translateY(-5px);
-          box-shadow: 0 24px 42px -24px rgba(12, 10, 7, 0.34);
         }
         .testimonial-quote-mark {
           position: absolute;

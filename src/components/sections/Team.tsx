@@ -1,6 +1,8 @@
 'use client'
 
 import Link from 'next/link'
+import Image from 'next/image'
+import { blurFor } from '@/lib/blur'
 import { useLocale, useTranslations } from 'next-intl'
 import { Reveal } from '@/components/ui/reveal'
 
@@ -25,6 +27,24 @@ const OFFICE_PHONE = '+371 29716434'
 // rather than a tel: link, so nobody dials a number that does not exist.
 const PHONE_TBD = '+371 xxxxxxxx'
 const CITY = 'Ventspils, Latvija'
+
+// English for the role and focus lines; names stay as they are.
+const EN: Record<string, string> = {
+  'Ventspils, Latvija': 'Ventspils, Latvia',
+  'Uzņēmuma vadītāja': 'Managing Director',
+  'Galvenā grāmatvede': 'Chief Accountant',
+  'Grāmatvede': 'Accountant',
+  'Grāmatveža palīdze': 'Accounting Assistant',
+  'Projekta vadītājs attīstības jautājumos': 'Development Project Manager',
+  'Finanšu vadība, nodokļu stratēģija un sarežģītas uzņēmumu struktūras':
+    'Financial management, tax strategy and complex company structures',
+  'Gada pārskati, uzskaites politika un sarežģīti darījumi':
+    'Annual reports, accounting policy and complex transactions',
+  'Ikmēneša grāmatvedība, nodokļu atskaites un saziņa ar VID':
+    'Monthly bookkeeping, tax returns and dealing with the State Revenue Service',
+  'Pirmdokumentu apstrāde un dokumentu aprite': 'Processing source documents and document flow',
+  'Attīstības projekti un procesu digitalizācija': 'Development projects and process digitalisation',
+}
 
 const PEOPLE: Person[] = [
   {
@@ -125,6 +145,7 @@ const ExpandIcon = () => (
 export default function Team({ showHeader = true }: { showHeader?: boolean }) {
   const t = useTranslations('team')
   const locale = useLocale()
+  const tr = (s: string) => (locale === 'en' ? EN[s] ?? s : s)
 
   return (
     <section id="team" className="section-gap team">
@@ -154,23 +175,22 @@ export default function Team({ showHeader = true }: { showHeader?: boolean }) {
             <article className="person">
               <div className="person-media">
                 {person.photo ? (
-                  <img src={person.photo} alt={person.name} className="person-photo" width={400} height={500} loading="lazy" />
+                  <Image src={person.photo} {...blurFor(person.photo)} alt={person.name} className="person-photo" width={400} height={500} sizes="(max-width: 640px) 50vw, 300px" />
                 ) : (
                   <span className="person-monogram" aria-hidden="true">{initials(person.name)}</span>
                 )}
               </div>
 
               <div className="person-body">
-                <p className="person-role">{person.role}</p>
+                <p className="person-role">{tr(person.role)}</p>
 
                 <Link href={`/${locale}/kontakti`} className="person-name">
                   <span className="person-name-text">{person.name}</span>
-                  <span className="person-name-arrow" aria-hidden="true">&#8594;</span>
                 </Link>
 
                 <p className="person-meta">
                   <span className="person-icon"><PinIcon /></span>
-                  {person.city}
+                  {tr(person.city)}
                 </p>
                 {person.phone.includes('x') ? (
                   <p className="person-meta">
@@ -188,9 +208,9 @@ export default function Team({ showHeader = true }: { showHeader?: boolean }) {
                   <details className="person-quick">
                     <summary>
                       <span className="person-icon"><ExpandIcon /></span>
-                      Ātrais skatījums
+                      {locale === 'en' ? 'Quick view' : 'Ātrais skatījums'}
                     </summary>
-                    <p>{person.quick}</p>
+                    <p>{tr(person.quick)}</p>
                   </details>
                 )}
               </div>
@@ -282,7 +302,7 @@ export default function Team({ showHeader = true }: { showHeader?: boolean }) {
         .person {
           display: flex;
           flex-direction: column;
-          border-radius: 18px;
+          border-radius: 8px;
           background: var(--color-linen-tint);
           transition: transform 0.4s cubic-bezier(0.16,1,0.3,1),
                       box-shadow 0.4s cubic-bezier(0.16,1,0.3,1);
@@ -297,7 +317,7 @@ export default function Team({ showHeader = true }: { showHeader?: boolean }) {
           display: flex;
           align-items: flex-end;
           justify-content: center;
-          border-radius: 18px 18px 0 0;
+          border-radius: 8px 8px 0 0;
           overflow: hidden;
         }
         .person-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -319,7 +339,7 @@ export default function Team({ showHeader = true }: { showHeader?: boolean }) {
           flex: 1;
           margin: -22px 8px 8px;
           padding: 16px 16px 16px;
-          border-radius: 14px;
+          border-radius: 8px;
           background: var(--color-canvas-white);
           box-shadow: 0 14px 30px -22px rgba(12,10,7,0.30);
         }

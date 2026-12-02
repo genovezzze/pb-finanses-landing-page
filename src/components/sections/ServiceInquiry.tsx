@@ -56,7 +56,7 @@ export default function ServiceInquiry({ serviceName }: { serviceName: string })
           __html: `
         .svc-inquiry {
           border: 1px solid var(--color-parchment-rule);
-          border-radius: 14px;
+          border-radius: 8px;
           overflow: hidden;
           background: #fff;
           box-shadow: 0 24px 50px -34px rgba(12,10,7,0.3);
@@ -84,7 +84,7 @@ export default function ServiceInquiry({ serviceName }: { serviceName: string })
           color: var(--color-ink-black);
           background: #fff;
           border: 1px solid rgba(12,10,7,0.15);
-          border-radius: 9px;
+          border-radius: 8px;
           padding: 12px 14px;
           outline: none;
           transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -103,7 +103,7 @@ export default function ServiceInquiry({ serviceName }: { serviceName: string })
           font-size: 15px;
           font-weight: 600;
           border: none;
-          border-radius: 10px;
+          border-radius: 8px;
           padding: 13px 20px;
           cursor: pointer;
         }

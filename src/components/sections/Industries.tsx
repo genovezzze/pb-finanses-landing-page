@@ -3,6 +3,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Reveal } from '@/components/ui/reveal'
+import { blurFor } from '@/lib/blur'
 
 // Карточек ровно столько, сколько фотографий ниже. Порядок = топ по числу клиентов.
 const CARD_COUNT = 3
@@ -12,9 +13,9 @@ const IMAGES = [
   '/images/industries/it-robotika.webp',
   '/images/industries/construction-buvnieciba.webp',
   '/images/industries/kokapstrade-malka.webp',
-  '/images/industries/retail-logistics.png',
-  '/images/industries/hospitality-real-estate.png',
-  '/images/industries/business-services-education.png',
+  '/images/industries/retail-logistics.webp',
+  '/images/industries/hospitality-real-estate.webp',
+  '/images/industries/business-services-education.webp',
 ]
 
 // Фото авторства Agnese Pastare - подписываются её именем.
@@ -57,10 +58,10 @@ export default function Industries() {
               <article className="industry-card">
                 <div className="industry-media">
                   <Image
-                    src={IMAGES[i]}
+                    src={IMAGES[i]} {...blurFor(IMAGES[i])}
                     alt={item.title}
                     fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 1024px) calc((100vw - 96px) / 2), 33vw"
                     className="industry-img"
                     style={{ objectFit: 'cover' }}
                   />
@@ -130,7 +131,6 @@ export default function Industries() {
           font-size: clamp(16px, 1.3vw, 19px);
           line-height: 1.7;
           color: var(--color-graphite);
-          max-width: 62ch;
           margin: 18px 0 0;
         }
 
@@ -205,7 +205,7 @@ export default function Industries() {
           height: 100%;
           background: var(--color-parchment-wash);
           border: 1px solid var(--color-parchment-rule);
-          border-radius: 12px;
+          border-radius: 8px;
           overflow: hidden;
           transition: transform 0.45s cubic-bezier(0.16,1,0.3,1),
                       box-shadow 0.45s cubic-bezier(0.16,1,0.3,1),

@@ -4,6 +4,7 @@ import Founder from '@/components/sections/Founder'
 import Team from '@/components/sections/Team'
 import Office from '@/components/sections/Office'
 import PageHero from '@/components/sections/PageHero'
+import { blurFor } from '@/lib/blur'
 
 export default async function AboutPage({
   params,
@@ -19,7 +20,7 @@ export default async function AboutPage({
       <PageHero
         eyebrow={t('eyebrow')}
         title={nav('about')}
-        image="/images/pricing-folders.jpg"
+        image="/images/pricing-folders.webp"
         objectPosition="center 48%"
       />
 
@@ -31,8 +32,8 @@ export default async function AboutPage({
         <div className="team-feature">
           <div className="team-feature-media">
             <Image
-              src="/images/team-full-new.jpg"
-              alt="PB Finanses komanda"
+              src="/images/team-full-new.webp" {...blurFor("/images/team-full-new.webp")}
+              alt={locale === 'en' ? 'The PB Finanses team' : 'PB Finanses komanda'}
               width={1940}
               height={2048}
               sizes="(max-width: 800px) calc(100vw - 40px), 760px"
@@ -60,13 +61,14 @@ export default async function AboutPage({
         .team-feature-media {
           height: clamp(380px, 30vw, 480px);
           overflow: hidden;
+          border-radius: 8px;
         }
         .team-feature-photo {
           display: block;
           width: 100%;
           height: 100%;
           object-fit: cover;
-          object-position: center 55%;
+          object-position: center 36%;
         }
         .team-feature-copy {
           display: flex;
@@ -75,6 +77,7 @@ export default async function AboutPage({
           align-items: flex-start;
           padding: clamp(28px, 3vw, 44px);
           background: var(--color-linen-tint);
+          border-radius: 8px;
         }
         .team-feature-eyebrow { margin-bottom: 22px; }
         .team-feature-copy h2 {

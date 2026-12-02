@@ -1,6 +1,6 @@
 'use client'
 
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { useState, type FormEvent } from 'react'
 import { Tappable } from '@/components/ui/tappable'
 
@@ -13,11 +13,12 @@ import { Tappable } from '@/components/ui/tappable'
  * alongside the other funnels, instead of opening a mail client.
  */
 
-const MAP_QUERY = 'Lielais prospekts 54-9, Ventspils, LV-3601'
+const MAP_QUERY = 'Tirgus iela 5, Ventspils, LV-3601'
 
 export default function ContactPage() {
   const t = useTranslations('contact')
   const form = useTranslations('contact.form')
+  const en = useLocale() === 'en'
 
   const [submitting, setSubmitting] = useState(false)
   const [done, setDone] = useState(false)
@@ -45,7 +46,7 @@ export default function ContactPage() {
       if (!res.ok || !json.ok) throw new Error(json.error || 'failed')
       setDone(true)
     } catch {
-      setError('Neizdevās nosūtīt. Lūdzu, mēģini vēlreiz vai zvani +371 29 716 434.')
+      setError(en ? 'Sending failed. Please try again or call +371 29 716 434.' : 'Neizdevās nosūtīt. Lūdzu, mēģini vēlreiz vai zvani +371 29 716 434.')
     } finally {
       setSubmitting(false)
     }
@@ -54,14 +55,14 @@ export default function ContactPage() {
   return (
     <section className="ck">
       <div className="section-wrap">
-        <h1 className="ck-title">Kontakti</h1>
+        <h1 className="ck-title">{en ? 'Contact' : 'Kontakti'}</h1>
 
         <div className="ck-grid">
           {/* Left: map + details */}
           <div className="ck-info">
             <div className="ck-map">
               <iframe
-                title="PB Finanses birojs"
+                title={en ? 'PB Finanses office' : 'PB Finanses birojs'}
                 src={`https://www.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&output=embed`}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -70,9 +71,9 @@ export default function ContactPage() {
 
             <div className="ck-details">
               <div className="ck-detail">
-                <span className="ck-detail-label">Darba laiks</span>
-                <span className="ck-detail-value">Darba dienās: no 09:00 līdz 17:00</span>
-                <span className="ck-detail-sub">Brīvdienās slēgts</span>
+                <span className="ck-detail-label">{en ? 'Opening hours' : 'Darba laiks'}</span>
+                <span className="ck-detail-value">{en ? 'Weekdays: 09:00 to 17:00' : 'Darba dienās: no 09:00 līdz 17:00'}</span>
+                <span className="ck-detail-sub">{en ? 'Closed at weekends' : 'Brīvdienās slēgts'}</span>
               </div>
 
               <div className="ck-detail">
@@ -95,21 +96,16 @@ export default function ContactPage() {
               </div>
 
               <div className="ck-detail">
-                <span className="ck-detail-label">{t('labels.hours')}</span>
-                <span className="ck-detail-value">{t('hours')}</span>
-              </div>
-
-              <div className="ck-detail">
                 <span className="ck-detail-label">{t('labels.bank')}</span>
                 <span className="ck-detail-value">{t('bankName')}</span>
                 <span className="ck-detail-sub">{t('iban')}</span>
               </div>
 
               <div className="ck-detail">
-                <span className="ck-detail-label">Rekvizīti</span>
+                <span className="ck-detail-label">{en ? 'Company details' : 'Rekvizīti'}</span>
                 <span className="ck-detail-value">SIA &ldquo;PB Finanses&rdquo;</span>
-                <span className="ck-detail-sub">Reģ. Nr. 41203042116 · PVN LV41203042116</span>
-                <span className="ck-detail-sub">Licencēts grāmatvedis: VID licence Nr. AGL0000018</span>
+                <span className="ck-detail-sub">{en ? 'Reg. No. 41203042116 · VAT LV41203042116' : 'Reģ. Nr. 41203042116 · PVN LV41203042116'}</span>
+                <span className="ck-detail-sub">{en ? 'Licensed accountant: State Revenue Service licence No. AGL0000018' : 'Licencēts grāmatvedis: VID licence Nr. AGL0000018'}</span>
               </div>
             </div>
           </div>
@@ -119,18 +115,18 @@ export default function ContactPage() {
             {done ? (
               <div className="ck-thanks">
                 <span className="ck-thanks-mark">✓</span>
-                <p>Paldies! Saņēmām jūsu pieprasījumu un sazināsimies tuvākajā laikā.</p>
+                <p>{en ? 'Thank you! We have received your request and will be in touch soon.' : 'Paldies! Saņēmām jūsu pieprasījumu un sazināsimies tuvākajā laikā.'}</p>
               </div>
             ) : (
               <form className="ck-form" onSubmit={handleSubmit}>
                 <input name="name" required placeholder={form('namePlaceholder')} className="ck-input" />
                 <input name="email" type="email" required placeholder={form('emailPlaceholder')} className="ck-input" />
                 <input name="phone" type="tel" placeholder={form('phonePlaceholder')} className="ck-input" />
-                <input name="company" placeholder="Uzņēmuma nosaukums" className="ck-input" />
+                <input name="company" placeholder={en ? 'Company name' : 'Uzņēmuma nosaukums'} className="ck-input" />
                 <textarea name="message" required rows={4} placeholder={form('messagePlaceholder')} className="ck-input ck-textarea" />
                 <Tappable>
                   <button type="submit" className="ck-submit" disabled={submitting}>
-                    {submitting ? 'Sūta...' : form('submit')}
+                    {submitting ? (en ? 'Sending...' : 'Sūta...') : form('submit')}
                   </button>
                 </Tappable>
                 {error && <p className="ck-error">{error}</p>}
@@ -175,7 +171,7 @@ export default function ContactPage() {
           position: relative;
           width: 100%;
           aspect-ratio: 16 / 9;
-          border-radius: 14px;
+          border-radius: 8px;
           overflow: hidden;
           border: 1px solid var(--color-parchment-rule);
           margin-bottom: 20px;
@@ -216,7 +212,7 @@ export default function ContactPage() {
         .ck-form-wrap {
           background: var(--color-linen-tint);
           border: 1px solid var(--color-parchment-rule);
-          border-radius: 16px;
+          border-radius: 8px;
           padding: clamp(18px, 2.4vw, 28px);
         }
         .ck-form { display: flex; flex-direction: column; gap: 10px; }
@@ -227,7 +223,7 @@ export default function ContactPage() {
           color: var(--color-ink-black);
           background: var(--color-canvas-white);
           border: 1px solid var(--color-parchment-rule);
-          border-radius: 10px;
+          border-radius: 8px;
           padding: 10px 13px;
           outline: none;
           transition: border-color 0.2s ease;
@@ -244,7 +240,7 @@ export default function ContactPage() {
           color: #fff;
           background: var(--color-gilt);
           border: none;
-          border-radius: 10px;
+          border-radius: 8px;
           padding: 12px 22px;
           cursor: pointer;
           transition: background 0.2s ease, transform 0.2s cubic-bezier(0.16,1,0.3,1);

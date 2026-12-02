@@ -11,22 +11,6 @@ export const poppins = Poppins({
   display: 'swap',
 })
 
-// Inter: modern geometric sans-serif for both display and body.
-// Supports Latvian diacritics (latin-ext) and Cyrillic (ru locale).
-// Display uses weight 700 for bold headings; body uses 400-500.
-export const playfair = localFont({
-  src: [
-    { path: '../assets/fonts/inter-300.ttf', weight: '300', style: 'normal' },
-    { path: '../assets/fonts/inter-400.ttf', weight: '400', style: 'normal' },
-    { path: '../assets/fonts/inter-500.ttf', weight: '500', style: 'normal' },
-    { path: '../assets/fonts/inter-600.ttf', weight: '600', style: 'normal' },
-    { path: '../assets/fonts/inter-700.ttf', weight: '700', style: 'normal' },
-    { path: '../assets/fonts/inter-800.ttf', weight: '800', style: 'normal' },
-  ],
-  variable: '--font-playfair',
-  display: 'swap',
-})
-
 export const inter = localFont({
   src: [
     { path: '../assets/fonts/inter-300.ttf', weight: '300', style: 'normal' },

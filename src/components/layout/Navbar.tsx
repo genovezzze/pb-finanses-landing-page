@@ -91,9 +91,7 @@ export default function Navbar() {
     insights: 'jaunumi',
     contact: 'kontakti',
   } as const
-  const hrefFor = (key: keyof typeof pageFor) =>
-    // Jaunumi is a section on the home page, not a standalone route.
-    key === 'insights' ? `/${locale}#insights` : `/${locale}/${pageFor[key]}`
+  const hrefFor = (key: keyof typeof pageFor) => `/${locale}/${pageFor[key]}`
 
   return (
     <>
@@ -136,7 +134,7 @@ export default function Navbar() {
           <Link href={`/${locale}`} aria-label="PB Finanses" className="brand-mark">
             <Image
               src="/images/PBFinanses_LOGO_500.png"
-              alt="PB Finanses, pilna servisa finanšu kompānija"
+              alt={locale === 'en' ? 'PB Finanses, full-service finance company' : 'PB Finanses, pilna servisa finanšu kompānija'}
               width={500}
               height={270}
               priority
@@ -254,7 +252,7 @@ export default function Navbar() {
             <button
               className="hamburger"
               onClick={() => setMenuOpen((v) => !v)}
-              aria-label="Izvēlne"
+              aria-label={locale === 'en' ? 'Menu' : 'Izvēlne'}
               style={{
                 display: 'none',
                 flexDirection: 'column',

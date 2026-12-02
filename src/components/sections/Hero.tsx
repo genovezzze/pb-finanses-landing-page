@@ -5,11 +5,13 @@ import Link from 'next/link'
 import { useLocale } from 'next-intl'
 import { useEffect, useRef, useState } from 'react'
 import { Tappable } from '@/components/ui/tappable'
+import { blurFor } from '@/lib/blur'
 
 const TEAM_PHOTO = '/images/team-hero.webp'
 
 export default function Hero() {
   const locale = useLocale()
+  const en = locale === 'en'
   const heroRef = useRef<HTMLElement>(null)
   const copyRef = useRef<HTMLDivElement>(null)
   const mediaRef = useRef<HTMLDivElement>(null)
@@ -70,8 +72,8 @@ export default function Hero() {
           background. Parallax rides on object-position via a CSS var. */}
       <div className="photo-hero-media" ref={mediaRef}>
         <Image
-          src={TEAM_PHOTO}
-          alt="PB Finanses komanda Ventspils birojā"
+          src={TEAM_PHOTO} {...blurFor(TEAM_PHOTO)}
+          alt={en ? 'The PB Finanses team at the Ventspils office' : 'PB Finanses komanda Ventspils birojā'}
           fill
           priority
           sizes="100vw"
@@ -82,23 +84,28 @@ export default function Hero() {
 
       <div className="photo-hero-copy" ref={copyRef} style={{ willChange: 'transform, opacity' }}>
         <h1 className="photo-hero-title">
-          Finanšu pārvaldība<br />tā ir māksla!
+          {en ? (
+            <>Financial management<br />is an art!</>
+          ) : (
+            <>Finanšu pārvaldība<br />tā ir māksla!</>
+          )}
         </h1>
 
         <p className="photo-hero-sub">
-          Mēs par tavu biznesu bieži zinām vairāk nekā tu pats.
-          Tāpēc tā ir uzticības lieta, un mēs to sargājam.
+          {en
+            ? 'We often know more about your business than you do. That is why it is a matter of trust, and we guard it.'
+            : 'Mēs par tavu biznesu bieži zinām vairāk nekā tu pats. Tāpēc tā ir uzticības lieta, un mēs to sargājam.'}
         </p>
 
         <div className="photo-hero-actions">
           <Tappable>
             <Link href={`/${locale}/kontakti`} className="photo-hero-button is-primary">
-              Pieteikt konsultāciju
+              {en ? 'Book a consultation' : 'Pieteikt konsultāciju'}
             </Link>
           </Tappable>
           <Tappable>
             <Link href={`/${locale}#services`} className="photo-hero-button is-secondary">
-              Pakalpojumi
+              {en ? 'Services' : 'Pakalpojumi'}
             </Link>
           </Tappable>
         </div>

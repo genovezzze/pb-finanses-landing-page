@@ -1,41 +1,23 @@
 'use client'
-import { motion, type Transition } from 'motion/react'
-import type { CSSProperties, ReactNode } from 'react'
 
-// A gentle overshoot so every reveal lands with a little spring rather than a
-// flat glide - the base motion feel shared across the whole site.
-const EASE: Transition['ease'] = [0.22, 1.2, 0.36, 1]
+import { useEffect, useRef, useState } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 
 export type RevealVariant = 'up' | 'down' | 'left' | 'right' | 'scale' | 'blur' | 'rise' | 'tilt' | 'wipe'
 
-const VARIANTS: Record<RevealVariant, { initial: Record<string, string | number>; animate: Record<string, string | number> }> = {
-  up: { initial: { opacity: 0, y: 16 }, animate: { opacity: 1, y: 0 } },
-  down: { initial: { opacity: 0, y: -16 }, animate: { opacity: 1, y: 0 } },
-  left: { initial: { opacity: 0, x: -24 }, animate: { opacity: 1, x: 0 } },
-  right: { initial: { opacity: 0, x: 24 }, animate: { opacity: 1, x: 0 } },
-  scale: { initial: { opacity: 0, scale: 0.94 }, animate: { opacity: 1, scale: 1 } },
-  blur: { initial: { opacity: 0, filter: 'blur(6px)' }, animate: { opacity: 1, filter: 'blur(0px)' } },
-  // A fuller entrance: the block lifts, unblurs and settles from a hair of
-  // scale at once - the "interesting" reveal used across the marketing sections.
-  rise: {
-    initial: { opacity: 0, y: 34, scale: 0.965, filter: 'blur(8px)' },
-    animate: { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' },
-  },
-  // 3D tilt-in: the block hinges up from a slight backward lean into the screen,
-  // rising and unblurring as it flattens. transformPerspective gives the tilt
-  // real depth without needing perspective on a parent; the origin is set to the
-  // top edge on the element below so it swings from its top like a lifting lid.
+const INITIAL_STYLES: Record<RevealVariant, CSSProperties> = {
+  up: { opacity: 0, transform: 'translateY(16px)' },
+  down: { opacity: 0, transform: 'translateY(-16px)' },
+  left: { opacity: 0, transform: 'translateX(-24px)' },
+  right: { opacity: 0, transform: 'translateX(24px)' },
+  scale: { opacity: 0, transform: 'scale(.94)' },
+  blur: { opacity: 0, filter: 'blur(6px)' },
+  rise: { opacity: 0, transform: 'translateY(34px) scale(.965)', filter: 'blur(8px)' },
   tilt: {
-    initial: { opacity: 0, rotateX: 14, y: 40, scale: 0.97, filter: 'blur(8px)', transformPerspective: 1000 },
-    animate: { opacity: 1, rotateX: 0, y: 0, scale: 1, filter: 'blur(0px)', transformPerspective: 1000 },
+    opacity: 0,
+    transform: 'perspective(1000px) translateY(40px) rotateX(14deg) scale(.97)',
   },
-  // Curtain / "шторка": the content is unveiled from the top down as a mask
-  // retracts, riding up a touch as it clears. clip-path keeps it a flat 2D
-  // reveal, so there is no 3D compositing seam at the block's edge.
-  wipe: {
-    initial: { opacity: 0, y: 24, clipPath: 'inset(0% 0% 100% 0%)' },
-    animate: { opacity: 1, y: 0, clipPath: 'inset(0% 0% 0% 0%)' },
-  },
+  wipe: { opacity: 0, transform: 'translateY(24px)', clipPath: 'inset(0 0 100% 0)' },
 }
 
 export function Reveal({
@@ -44,6 +26,7 @@ export function Reveal({
   delay = 0,
   duration = 0.6,
   once = true,
+  emphasis = false,
   className,
   style,
 }: {
@@ -52,25 +35,67 @@ export function Reveal({
   delay?: number
   duration?: number
   once?: boolean
+  /** Only content that needs to stand out animates in; everything else is static. */
+  emphasis?: boolean
   className?: string
   style?: CSSProperties
 }) {
-  const { initial, animate } = VARIANTS[variant]
+  const ref = useRef<HTMLDivElement>(null)
+  const [visible, setVisible] = useState(!emphasis)
+
+  useEffect(() => {
+    const element = ref.current
+    if (!element || !emphasis) return
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setVisible(true)
+      return
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setVisible(entry.isIntersecting)
+        if (entry.isIntersecting && once) observer.disconnect()
+      },
+      { threshold: 0.15 },
+    )
+
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [once, emphasis])
+
+  const motionStyle: CSSProperties = visible
+    ? {
+        opacity: 1,
+        transform: 'none',
+        ...(variant === 'blur' || variant === 'rise' ? { filter: 'blur(0)' } : {}),
+        ...(variant === 'wipe' ? { clipPath: 'inset(0 0 0 0)' } : {}),
+      }
+    : INITIAL_STYLES[variant]
+
+  if (!emphasis) {
+    return (
+      <div ref={ref} className={className} style={style}>
+        {children}
+      </div>
+    )
+  }
+
   return (
-    <motion.div
-      initial={initial}
-      whileInView={animate}
-      // Reveal once and stay. Replaying on every crossing made blocks flicker:
-      // the -10% margins shrank the trigger area, so a tall card could be fully
-      // on screen yet counted as "out of view" and animated back to opacity 0.
-      viewport={{ once, amount: 0.15 }}
-      transition={{ duration, delay, ease: EASE }}
+    <div
+      ref={ref}
       className={className}
-      // The tilt hinges from the top edge; other variants keep the default
-      // center origin. Caller styles still win over this base.
-      style={{ transformOrigin: variant === 'tilt' ? 'center top' : undefined, ...style }}
+      style={{
+        transformOrigin: variant === 'tilt' ? 'center top' : undefined,
+        transitionProperty: 'opacity, transform, filter, clip-path',
+        transitionDuration: `${duration}s`,
+        transitionDelay: `${delay}s`,
+        transitionTimingFunction: 'cubic-bezier(.22, 1, .36, 1)',
+        ...motionStyle,
+        ...style,
+      }}
     >
       {children}
-    </motion.div>
+    </div>
   )
 }

@@ -1,4 +1,4 @@
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { Reveal } from '@/components/ui/reveal'
 
 type Item = { tag: string; caption: string }
@@ -24,6 +24,7 @@ const EMBLEMS: Record<string, { src: string; alt: string }> = {
  */
 export default function Credentials() {
   const t = useTranslations('credentials')
+  const en = useLocale() === 'en'
   const items = t.raw('items') as Item[]
 
   return (
@@ -38,13 +39,13 @@ export default function Credentials() {
                 <article className="credential">
                   <div className="credential-mark">
                     {emblem ? (
-                      <img className="credential-emblem" src={emblem.src} alt={emblem.alt} width={168} height={80} loading="lazy" />
+                      <img className="credential-emblem" src={emblem.src} alt={emblem.alt} width={168} height={80} />
                     ) : (
                       <span className="credential-plate">
-                        <span className="credential-plate-top">Licencēts</span>
+                        <span className="credential-plate-top">{en ? 'Licensed' : 'Licencēts'}</span>
                         <span className="credential-plate-main">AGL0000018</span>
                         <span className="credential-plate-rule" aria-hidden="true" />
-                        <span className="credential-plate-bottom">VID · Nr. 18</span>
+                        <span className="credential-plate-bottom">{en ? 'SRS · No. 18' : 'VID · Nr. 18'}</span>
                       </span>
                     )}
                   </div>
@@ -73,15 +74,16 @@ export default function Credentials() {
           margin: 0 auto;
         }
         .credentials-wrap { max-width: 1000px; }
+        /* A footnote to the page, not a headline: small, muted, no accent. */
         .credentials-title {
-          margin: 0 0 28px;
+          margin: 0 0 22px;
           text-align: center;
-          font-family: var(--font-display);
-          font-size: clamp(26px, 2.6vw, 36px);
-          font-weight: 700;
-          line-height: 1.15;
-          letter-spacing: -0.02em;
-          color: var(--color-ink-black);
+          font-family: var(--font-body);
+          font-size: 14px;
+          font-weight: 600;
+          letter-spacing: 0.04em;
+          text-transform: uppercase;
+          color: var(--color-gilt-dark);
         }
         .credential { text-align: center; }
         /* One fixed row height for the marks, so a wide lockup, a square logo
@@ -90,25 +92,33 @@ export default function Credentials() {
           display: flex;
           align-items: center;
           justify-content: center;
-          height: 92px;
-          margin-bottom: 14px;
+          min-height: 64px;
+          margin-bottom: 18px;
         }
         .credential-emblem {
-          max-width: 168px;
-          max-height: 80px;
+          max-width: 116px;
+          max-height: 52px;
           width: auto;
           height: auto;
+          opacity: 0.75;
+          filter: grayscale(1);
+          transition: filter .3s ease, opacity .3s ease;
         }
+        /* Grey at rest, colour on hover, like the news photos. */
+        .credential:hover .credential-emblem { filter: grayscale(0); opacity: 1; }
         .credential-plate {
           display: inline-flex;
           flex-direction: column;
           align-items: center;
           justify-content: center;
           gap: 3px;
-          min-width: 200px;
-          padding: 12px 20px;
+          min-width: 140px;
+          padding: 7px 14px;
+          opacity: 0.85;
+          filter: grayscale(1);
+          transition: filter .3s ease, opacity .3s ease;
           border: 1px solid rgba(35, 110, 116, 0.38);
-          border-radius: 10px;
+          border-radius: 8px;
           background: var(--color-canvas-white);
         }
         .credential-plate-top,
@@ -123,10 +133,11 @@ export default function Credentials() {
         .credential-plate-main {
           font-family: var(--font-display);
           font-weight: 700;
-          font-size: 20px;
+          font-size: 15px;
           letter-spacing: 0.02em;
           color: var(--color-gilt);
         }
+        .credential:hover .credential-plate { filter: grayscale(0); opacity: 1; }
         .credential-plate-rule {
           width: 44px;
           height: 1px;
@@ -138,16 +149,13 @@ export default function Credentials() {
            two or three lines: a 999px radius would blow the side caps out into
            half-circles, so the family keeps its shape at a fixed 20px. */
         .credential-caption {
-          display: inline-block;
           max-width: 30ch;
-          padding: 10px 16px;
-          border-radius: 16px;
-          background: var(--color-linen-tint);
+          margin: 0 auto;
           font-family: var(--font-body);
           font-size: 12px;
-          font-weight: 600;
-          line-height: 1.45;
-          color: var(--color-ink-black);
+          font-weight: 400;
+          line-height: 1.5;
+          color: var(--color-gilt-dark);
           text-align: center;
         }
 

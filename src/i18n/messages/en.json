@@ -331,57 +331,29 @@
         "name": "Agita Puriņa",
         "role": "Director, DNB Bank Ventspils Branch",
         "initials": "AP",
-        "photo": "/images/agita-purina.jpg",
+        "photo": "/images/agita-purina.webp",
         "quote": "She knows how to motivate a team toward ambitious goals and spot various risks at once. Invaluable professional approach and deep knowledge in finance"
       },
       {
         "name": "Salvis Roga",
         "role": "Latvian Chamber of Commerce and Industry",
         "initials": "SR",
-        "photo": "/images/salvis-roga.jpg",
+        "photo": "/images/salvis-roga.webp",
         "quote": "We highly value our ongoing cooperation with Agnese Pastare. Invaluable is not only her professional approach but also her genuine interest in the wellbeing of Latvian businesses"
       },
       {
         "name": "Edgars Jansons",
         "role": "Entrepreneur, LSF Holdings",
         "initials": "EJ",
-        "photo": "/images/edgars-jansons.jpg",
+        "photo": "/images/edgars-jansons.webp",
         "quote": "I worked with Agnese Pastare when I led the transit business company LSF Holdings, together we achieved multi-million turnover. Agnese can be fully trusted"
       },
       {
         "name": "Natālija Nudga",
         "role": "Director, Ventspils Business Incubator",
         "initials": "NN",
-        "photo": "/images/natalija-nudga.jpg",
+        "photo": "/images/natalija-nudga.webp",
         "quote": "We are always ready to cooperate with open, communicative and competent industry specialists. Agnese Pastare is definitely one of them"
-      },
-      {
-        "name": "Mārtiņš Ozoliņš",
-        "role": "Board Member, Ozoliņš & Partners Ltd",
-        "initials": "MO",
-        "photo": "",
-        "quote": "Agnese Pastare impressed us with her deep understanding of tax optimisation. Thanks to her recommendations, our company saves a significant amount every year"
-      },
-      {
-        "name": "Ilze Krastiņa",
-        "role": "Owner, Retail Business",
-        "initials": "IK",
-        "photo": "",
-        "quote": "The PB Finanses team is exceptionally responsible and precise. My company has worked with them for 7 years and I have no plans to change, they are the most reliable finance team I know"
-      },
-      {
-        "name": "Jānis Bērziņš",
-        "role": "Founder, IT Company",
-        "initials": "JB",
-        "photo": "",
-        "quote": "As a tech company, we needed a finance expert who understands the international environment. Agnese delivers exactly that, responsive, precise, and forward-looking"
-      },
-      {
-        "name": "Sandra Liepiņa",
-        "role": "Real Estate Developer",
-        "initials": "SL",
-        "photo": "",
-        "quote": "In complex transactions, PB Finanses was our reliable partner. Their ability to quickly navigate intricate financial structures is truly impressive"
       }
     ]
   },
@@ -458,45 +430,258 @@
   },
   "insights": {
     "title": "Insights",
+    "eyebrow": "Articles and updates",
+    "metaTitle": "Insights | PB Finanses",
+    "metaDescription": "Articles on tax, accounting and financial planning from the PB Finanses team.",
     "all": "All articles",
-    "readMore": "Read more",
     "items": [
       {
-        "date": "January 2026",
-        "tag": "Taxes",
-        "title": "Tax changes 2026, what every business owner needs to know",
-        "excerpt": "The new year brings a range of tax amendments affecting both employers and individual entrepreneurs",
-        "readTime": "4 min read"
+        "slug": "birokratijas-mazinasana-csp",
+        "cover": "/images/news/csp-darba-grupa.webp",
+        "source": "https://www.linkedin.com/feed/update/urn:li:share:7508123591377309696/",
+        "date": "22 September 2026",
+        "tag": "Cutting red tape",
+        "readTime": "2 min read",
+        "title": "Fewer reports for businesses: what the working group has already agreed with the CSB",
+        "excerpt": "From 2027, seven statistical reports will be closed, small companies will no longer be surveyed, and two reports will be merged into one.",
+        "body": [
+          "How much time do you spend filling in reports for the state? And how many times have you had to submit the same information to two different institutions?",
+          "Every business owner knows this pain. But it can be changed, and that is exactly what we are doing right now.",
+          "PB Finanses is part of the working group set up by the President of Latvia and led by Arnis Sauka, which aims to reduce bureaucracy and the reporting burden on businesses. At the same table with us are the State Revenue Service, the Bank of Latvia, the Central Statistical Bureau and Latvijas Finieris.",
+          "Last week PB Finanses met with representatives of the Central Statistical Bureau to discuss the planned changes and practical ways to reduce the reporting burden. These are not just promises. Concrete results have already been achieved.",
+          {
+            "h": "What will this mean for businesses in the near future?"
+          },
+          {
+            "stats": [
+              {
+                "value": "7",
+                "label": "statistical reports closed from 2027"
+              },
+              {
+                "value": "21",
+                "label": "reports with fewer indicators to submit"
+              },
+              {
+                "value": "≤9",
+                "label": "employees: such companies will no longer be surveyed"
+              }
+            ]
+          },
+          {
+            "list": [
+              "Two reports, “2-darbs” and “DDZ”, will be merged, so the same information does not have to be submitted twice.",
+              "The deadline for the “1-apgrozījums” report will move from the 9th to the 15th of the month.",
+              "The reporting system will be simplified for outsourced accounting providers who serve many companies."
+            ]
+          },
+          {
+            "h": "Why are we involved?"
+          },
+          "Because an accountant is not just the person who keeps your numbers in order. Every day we see how much time business owners spend on reports and bureaucracy. If we can reduce that burden not only for our clients but for every business in Latvia, we will.",
+          "Which of these changes would be most useful for your company?"
+        ],
+        "summary": [
+          "7 statistical reports will be closed from 2027",
+          "Companies with up to 9 employees will no longer be surveyed",
+          "“2-darbs” and “DDZ” will be merged into one report",
+          "The “1-apgrozījums” deadline moves from the 9th to the 15th"
+        ]
       },
       {
-        "date": "December 2025",
-        "tag": "CFO",
-        "title": "CFO as a Service, is it worth it for small business?",
-        "excerpt": "We analyze when an outsourced CFO pays off and what it gives companies with 5 to 50 employees",
-        "readTime": "6 min read"
+        "slug": "profesionala-izglitiba-kurzeme",
+        "cover": "/images/news/ltrk-izglitiba.webp",
+        "source": "https://www.linkedin.com/feed/update/urn:li:share:7483492125721083904/",
+        "date": "16 July 2026",
+        "tag": "Workforce",
+        "readTime": "2 min read",
+        "title": "Companies lack specialists, and this gap can no longer be ignored",
+        "excerpt": "At the LTRK Kurzeme regional council on vocational education: how to bring training programmes closer to what the labour market really needs.",
+        "summary": [
+          "A shortage of qualified workers is limiting business growth in Kurzeme",
+          "Ventspils Technikum shapes its courses together with companies",
+          "Priorities: automation, robotics, drone technology",
+          "Business involvement in training programmes must be strengthened"
+        ],
+        "body": [
+          "Companies lack specialists. Yet vocational education programmes do not always match the needs of the labour market. This gap can no longer be ignored.",
+          "On 15 July, the session of the LTRK Kurzeme regional council paid special attention to vocational education and workforce preparation.",
+          "Several council members stressed that the shortage of qualified workers is becoming one of the most significant constraints on business development in Kurzeme.",
+          "Representatives of Ventspils Technikum presented their cooperation with companies and their work to make course content increasingly match labour market needs.",
+          {
+            "h": "Priority areas named"
+          },
+          {
+            "list": [
+              "automation;",
+              "robotics;",
+              "drone technology;",
+              "involving businesses in designing training programmes."
+            ]
+          },
+          "The aim is to train the specialists the labour market needs and to motivate young people to come back and work in Kurzeme after their studies.",
+          {
+            "h": "Solutions"
+          },
+          "Solutions raised in the discussion included closer cooperation between schools, vocational education institutions, companies and municipalities. The importance of introducing young people to professions early and of career events was also stressed.",
+          "Vocational education programmes do not always meet the needs of businesses. That is why business involvement in shaping the labour market and developing training programmes must be strengthened.",
+          "New jobs alone are not enough for companies to grow. They also need people with knowledge and skills that match the real needs of the labour market."
+        ]
       },
       {
-        "date": "November 2025",
-        "tag": "Start-up",
-        "title": "7 most common start-up mistakes in Latvia",
-        "excerpt": "From choosing company form to VAT registration, mistakes that can cost dearly",
-        "readTime": "5 min read"
+        "slug": "ventspils-majokli-darbaspeks",
+        "cover": "/images/news/ventspils-ltrk.webp",
+        "source": "https://www.linkedin.com/feed/update/urn:li:share:7483490974141239296/",
+        "date": "16 July 2026",
+        "tag": "Regional development",
+        "readTime": "2 min read",
+        "title": "Jobs can be created, but people won’t come if they have nowhere to live",
+        "excerpt": "At the LTRK Kurzeme regional council on Ventspils’ development: why housing availability is becoming a business issue.",
+        "summary": [
+          "Over 2,000 new jobs have been created in Ventspils",
+          "Growth is held back by a shortage of qualified workers",
+          "Housing availability is becoming a business development tool",
+          "A region needs a whole ecosystem, not just new buildings"
+        ],
+        "body": [
+          "Jobs can be created. But people won’t come if they have nowhere to live. This is where a region’s real competitiveness begins.",
+          "At the session of the LTRK Kurzeme regional council we were introduced to the development plans of the city of Ventspils and Ventspils municipality, and discussed what companies actually need in order to grow.",
+          {
+            "h": "A lot has been achieved in Ventspils in recent years"
+          },
+          {
+            "stats": [
+              {
+                "value": "20+",
+                "label": "new factories"
+              },
+              {
+                "value": "2,000+",
+                "label": "new jobs"
+              },
+              {
+                "value": "50,000 m²",
+                "label": "of production space"
+              },
+              {
+                "value": "€50m+",
+                "label": "investment attracted"
+              }
+            ]
+          },
+          "These are strong results. But new buildings and infrastructure alone are not enough.",
+          "Businesses increasingly face a different problem - a shortage of qualified workers. A company may be ready to grow, invest and create new jobs, but development stalls if the region lacks the specialists it needs or they have nowhere suitable to live.",
+          "That is why housing availability is no longer just a social issue. It is becoming a tool for business development.",
+          {
+            "h": "To attract new companies and workers, a whole ecosystem is needed"
+          },
+          {
+            "list": [
+              "modern production space and infrastructure;",
+              "quality vocational and higher education;",
+              "available housing;",
+              "a well-kept urban environment;",
+              "regular cooperation between businesses and the municipality."
+            ]
+          },
+          "In my view, a region’s competitiveness is defined not only by how many jobs we can create, but also by whether people want to move here, live here and build their future here.",
+          "The example of Ventspils shows that long-term development starts with an environment where both companies and people benefit."
+        ]
       },
       {
-        "date": "October 2025",
-        "tag": "Annual report",
-        "title": "Annual report 2025, the deadlines worth marking in your calendar now",
-        "excerpt": "When to start preparing, which documents to collect and why December is the last chance to fix mistakes",
-        "readTime": "3 min read"
+        "slug": "digitalizacija-aml-slogs",
+        "cover": "/images/news/kurekss-digitalizacija.webp",
+        "source": "https://www.linkedin.com/feed/update/urn:li:share:7483487510711676929/",
+        "date": "16 July 2026",
+        "tag": "Digitalisation",
+        "readTime": "2 min read",
+        "title": "Companies are going digital, but AML checks can take up to six months",
+        "excerpt": "At the LTRK Kurzeme regional council on trends in accounting and tax: technology saves time, the administrative burden takes it back.",
+        "summary": [
+          "PB Finanses is digitalising its processes with AI solutions",
+          "AML checks can take up to 6 months in some cases",
+          "We discussed the latest court rulings on tax",
+          "Rules need to be clear, proportionate and predictable"
+        ],
+        "body": [
+          "Companies digitalise their processes to work faster. Meanwhile, AML checks can in some cases take as long as six months.",
+          "On 15 July I took part in the session of the LTRK Kurzeme regional council at SIA “KUREKSS”, where I shared the current trends in accounting and tax.",
+          {
+            "h": "Digitalisation with artificial intelligence"
+          },
+          "At PB Finanses we have launched a project to digitalise our company processes using artificial intelligence solutions. We are digitalising processes to reduce manual work, use the team’s time more effectively and give more attention to clients.",
+          {
+            "h": "The administrative burden keeps growing"
+          },
+          "At the same time we see the opposite trend - the administrative burden keeps growing.",
+          {
+            "stats": [
+              {
+                "value": "6 mo.",
+                "label": "is how long AML checks can take in some cases"
+              }
+            ]
+          },
+          "AML checks are becoming longer and more administratively complex, in some cases lasting as long as six months.",
+          "At the session I also spoke about the latest court rulings on tax and the Ministry of Finance’s plans to tax services that private individuals provide to each other. Fair competition is an important issue here, as companies have to meet considerably more requirements than private individuals.",
+          "Digitalisation helps companies work more efficiently. But at the same time, the rules also need to be clear, proportionate and predictable.",
+          "Otherwise, companies spend the time technology saves them on meeting administrative requirements again.",
+          "Thank you to the LTRK Kurzeme branch and Kurekss SIA for a valuable discussion!",
+          "Is the administrative burden in your company also growing faster than process efficiency?"
+        ]
       },
       {
-        "date": "September 2025",
-        "tag": "Payroll",
-        "title": "Minimum wage and labour taxes, what to budget for next year",
-        "excerpt": "We calculate what one employee actually costs and how the changes hit small and mid-sized companies",
-        "readTime": "4 min read"
+        "slug": "mikrouznemumu-nodoklis-mun",
+        "cover": "/images/news/ltrk-mvu-mun.webp",
+        "source": "https://www.linkedin.com/feed/update/urn:li:share:7480252545928495104/",
+        "date": "7 July 2026",
+        "tag": "Tax",
+        "readTime": "2 min read",
+        "title": "A simpler tax system without a new tax regime: how to develop the micro-enterprise tax",
+        "excerpt": "At the LTRK Small and Medium Enterprise council on the micro-enterprise tax: why it is smarter to improve what already works.",
+        "summary": [
+          "The existing MUN regime is a good foundation to build on",
+          "A business income account could register MUN payers automatically",
+          "80% of MUN already goes to social insurance",
+          "Less shadow economy starts with simpler processes"
+        ],
+        "body": [
+          "Can the tax system be made simpler without creating a new tax regime?",
+          "Today I took part in the session of the LTRK Small and Medium Enterprise council, where we discussed the planned amendments to the micro-enterprise tax (MUN) rules.",
+          "In the discussion I shared my view, based on everyday work with business owners and accounting processes.",
+          {
+            "h": "Develop the existing MUN rather than create a new regime"
+          },
+          "In my view, the existing micro-enterprise tax regime is a good foundation to develop. The biggest gain would come not from creating a new tax regime, but from making the existing MUN easier to use and more accessible.",
+          "One practical solution would be wider use of the business income account. When opening such an account at a bank, a person would automatically be registered as a MUN payer at the same time. The bank would pass the necessary information to the State Revenue Service, and tax administration would follow the existing MUN rules. This would significantly reduce bureaucracy while keeping a system that business owners already know and trust.",
+          {
+            "h": "Myth: MUN does not build social protection"
+          },
+          "In the discussion I also wanted to dispel a common myth - that MUN does not build social protection. That is not true.",
+          {
+            "stats": [
+              {
+                "value": "80%",
+                "label": "of MUN paid goes to mandatory state social insurance contributions"
+              },
+              {
+                "value": "20%",
+                "label": "of MUN paid goes to personal income tax"
+              }
+            ]
+          },
+          "That is exactly why, when assessing any changes, it is important to analyse not only administrative simplicity but also the long-term impact on social protection.",
+          "I am convinced that the way to a smaller shadow economy is simpler processes, not ever more new tax regimes. It is smarter to improve what already works, making legal business as simple as possible for people.",
+          "Thank you to LTRK for the opportunity to discuss and look for practical solutions for Latvia’s small businesses together."
+        ]
       }
-    ]
+    ],
+    "back": "All insights",
+    "source": "Post on LinkedIn",
+    "summaryTitle": "Key points",
+    "moreTitle": "Read our other posts",
+    "readMore": "Read the article",
+    "filterAll": "All"
   },
   "faq": {
     "title": "Frequently asked questions",
@@ -534,7 +719,7 @@
     "cta": "Request a consultation",
     "phone": "+371 29716434",
     "email": "info@pbfinanses.lv",
-    "address": "Lielais prospekts 54-9, Ventspils, LV-3601",
+    "address": "Tirgus iela 5, Ventspils, LV-3601",
     "languages": "LV · RU · EN",
     "labels": {
       "phone": "PHONE",
@@ -553,8 +738,8 @@
       "success": "Thank you! Your email client will now open to send the request"
     },
     "hours": "Weekdays from 9.00 to 17.00, the office is always open",
-    "bankName": "Swedbank AS",
-    "iban": "IBAN: LV__ HABA ____ ____ ____ _ (to be added)"
+    "bankName": "Luminor Bank, Latvian branch",
+    "iban": "SWIFT: RIKOLV2X · Account: LV51RIKO0002013222256"
   },
   "footer": {
     "tagline": "Financial management, it is an art",
@@ -562,9 +747,20 @@
       "services": "Services",
       "about": "About",
       "insights": "Insights",
+      "contact": "Contact",
+      "pricing": "Pricing",
+      "clients": "Clients",
+      "privacy": "Privacy policy"
+    },
+    "copyright": "© 2026 PB Finanses. All rights reserved",
+    "cols": {
+      "services": "Services",
+      "company": "Company",
       "contact": "Contact"
     },
-    "copyright": "© 2026 PB Finanses. All rights reserved"
+    "hours": "Opening hours",
+    "languages": "Languages",
+    "map": "View on map"
   },
   "partners": {
     "label": "We work with trusted tools and platforms"
@@ -582,7 +778,7 @@
     "sections": [
       {
         "h": "Data controller",
-        "p": "The controller of your personal data is SIA \"PB Finanses\", reg. No. 41203042116, Lielais prospekts 54-9, Ventspils, LV-3601, Latvia. Email: info@pbfinanses.lv, phone: +371 29716434."
+        "p": "The controller of your personal data is SIA \"PB Finanses\", reg. No. 41203042116, Tirgus iela 5, Ventspils, LV-3601, Latvia. Email: info@pbfinanses.lv, phone: +371 29716434."
       },
       {
         "h": "What data we process",

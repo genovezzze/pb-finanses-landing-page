@@ -5,10 +5,21 @@ import { getLocale, getTranslations } from 'next-intl/server'
 export default async function Footer() {
   const t = await getTranslations('footer')
   const nav = await getTranslations('footer.nav')
+  const services = await getTranslations('services')
+  const contact = await getTranslations('contact')
+  const office = await getTranslations('office')
   const locale = await getLocale()
 
-  const links = ['services', 'about', 'insights', 'contact'] as const
-  const pages = { services: 'pakalpojumi/biznesa-konsultacijas', about: 'par-mums', insights: 'jaunumi', contact: 'kontakti' }
+  const serviceItems = services.raw('items') as { name: string; slug: string }[]
+  const links = ['about', 'clients', 'pricing', 'insights', 'contact', 'privacy'] as const
+  const pages = {
+    about: 'par-mums',
+    clients: 'klienti',
+    pricing: 'cenas',
+    insights: 'jaunumi',
+    contact: 'kontakti',
+    privacy: 'privatuma-politika',
+  }
 
   const socials = [
     {
@@ -58,7 +69,7 @@ export default async function Footer() {
         className="section-wrap footer-grid"
         style={{
           display: 'grid',
-          gridTemplateColumns: '1fr 1fr 1fr',
+          gridTemplateColumns: '1.3fr 1fr 1fr 1.2fr',
           gap: 40,
           paddingBottom: 40,
           borderBottom: '1px solid var(--color-parchment-rule)',
@@ -68,6 +79,7 @@ export default async function Footer() {
         <div>
           <Image
             src="/images/PBFinanses_LOGO_500.png"
+            loading="eager"
             alt="PB Finanses"
             width={500}
             height={270}
@@ -109,38 +121,24 @@ export default async function Footer() {
           </div>
         </div>
 
-        {/* Nav */}
+        {/* Services: every service page, not just one */}
         <div>
-          <div
-            style={{
-              display: 'inline-block',
-              fontFamily: 'var(--font-body)',
-              fontSize: 10,
-              fontWeight: 600,
-              letterSpacing: '0.1em',
-              textTransform: 'uppercase',
-              color: '#fff',
-              background: 'var(--color-gilt)',
-              borderRadius: 999,
-              padding: '4px 12px',
-              marginBottom: 16,
-            }}
-          >
-            Pakalpojumi
+          <div className="footer-label">{t('cols.services')}</div>
+          <div className="footer-list">
+            {serviceItems.map((s) => (
+              <Link key={s.slug} href={`/${locale}/pakalpojumi/${s.slug}`} className="footer-link">
+                {s.name}
+              </Link>
+            ))}
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+        </div>
+
+        {/* Company pages */}
+        <div>
+          <div className="footer-label">{t('cols.company')}</div>
+          <div className="footer-list">
             {links.map((key) => (
-              <Link
-                key={key}
-                href={key === 'insights' ? `/${locale}#insights` : `/${locale}/${pages[key]}`}
-                style={{
-                  fontFamily: 'var(--font-body)',
-                  fontSize: 14,
-                  color: 'var(--color-graphite)',
-                  textDecoration: 'none',
-                  transition: 'color 0.15s',
-                }}
-              >
+              <Link key={key} href={`/${locale}/${pages[key]}`} className="footer-link">
                 {nav(key)}
               </Link>
             ))}
@@ -149,43 +147,32 @@ export default async function Footer() {
 
         {/* Contact */}
         <div>
-          <div
-            style={{
-              display: 'inline-block',
-              fontFamily: 'var(--font-body)',
-              fontSize: 10,
-              fontWeight: 600,
-              letterSpacing: '0.1em',
-              textTransform: 'uppercase',
-              color: '#fff',
-              background: 'var(--color-gilt)',
-              borderRadius: 999,
-              padding: '4px 12px',
-              marginBottom: 16,
-            }}
-          >
-            Kontakti
+          <div className="footer-label">{t('cols.contact')}</div>
+          <div className="footer-list">
+            <a href="tel:+37129716434" className="footer-link">+371 29716434</a>
+            <a href="mailto:info@pbfinanses.lv" className="footer-link">info@pbfinanses.lv</a>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Tirgus+iela+5,+Ventspils,+LV-3601"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-link"
+            >
+              {contact('address')}
+            </a>
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-            {[
-              { label: '+371 29716434', href: 'tel:+37129716434' },
-              { label: 'info@pbfinanses.lv', href: 'mailto:info@pbfinanses.lv' },
-              { label: 'Lielais prospekts 54-9, Ventspils', href: '#' },
-            ].map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                style={{
-                  fontFamily: 'var(--font-body)',
-                  fontSize: 14,
-                  color: 'var(--color-graphite)',
-                  textDecoration: 'none',
-                }}
-              >
-                {item.label}
-              </a>
-            ))}
-          </div>
+          <dl className="footer-facts">
+            <div>
+              <dt>{t('hours')}</dt>
+              <dd>{office('hours')}</dd>
+            </div>
+            <div>
+              <dt>{t('languages')}</dt>
+              <dd>{contact('languages')}</dd>
+            </div>
+          </dl>
+          <Link href={`/${locale}/kontakti`} className="footer-cta">
+            {contact('cta')}
+          </Link>
         </div>
       </div>
 
@@ -210,13 +197,15 @@ export default async function Footer() {
           {' · '}
           {/* Licence number is a legal credential, so it stays in view on
               every page rather than only in the block under the hero. */}
-          SIA &quot;PB Finanses&quot;, reģ. Nr. 41203042116 · VID licence AGL0000018
+          {locale === 'en'
+            ? 'SIA "PB Finanses", reg. No. 41203042116 · State Revenue Service licence AGL0000018'
+            : 'SIA "PB Finanses", reģ. Nr. 41203042116 · VID licence AGL0000018'}
           {' · '}
           <Link
             href={`/${locale}/privatuma-politika`}
             style={{ color: 'var(--color-graphite)', textDecoration: 'underline' }}
           >
-            Privātuma politika
+            {nav('privacy')}
           </Link>
         </span>
         <span
@@ -253,6 +242,66 @@ export default async function Footer() {
         }
         .footer-brand-logo {
           height: 46px;
+        }
+        .footer-label {
+          display: inline-block;
+          font-family: var(--font-body);
+          font-size: 10px;
+          font-weight: 600;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          color: #fff;
+          background: var(--color-gilt);
+          border-radius: 999px;
+          padding: 4px 12px;
+          margin-bottom: 16px;
+        }
+        .footer-list { display: flex; flex-direction: column; gap: 10px; }
+        .footer-link {
+          font-family: var(--font-body);
+          font-size: 14px;
+          color: var(--color-graphite);
+          text-decoration: none;
+          transition: color 0.15s;
+        }
+        .footer-link:hover { color: var(--color-gilt); }
+        .footer-facts {
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+          margin: 20px 0 0;
+        }
+        .footer-facts dt {
+          font-family: var(--font-body);
+          font-size: 11px;
+          font-weight: 600;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+          color: var(--color-gilt-dark);
+          margin-bottom: 2px;
+        }
+        .footer-facts dd {
+          margin: 0;
+          font-family: var(--font-body);
+          font-size: 14px;
+          color: var(--color-graphite);
+        }
+        .footer-cta {
+          display: inline-flex;
+          margin-top: 22px;
+          padding: 11px 22px;
+          border-radius: 999px;
+          background: var(--color-gilt);
+          color: #fff;
+          font-family: var(--font-body);
+          font-size: 14px;
+          font-weight: 500;
+          text-decoration: none;
+          transition: opacity 0.2s ease;
+        }
+        .footer-cta:hover { opacity: 0.88; }
+        @media (max-width: 1100px) {
+          .footer-grid { grid-template-columns: 1fr 1fr !important; }
         }
         @media (max-width: 768px) {
           .footer-brand-logo {

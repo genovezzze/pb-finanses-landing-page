@@ -77,7 +77,7 @@ export default function CookieConsent() {
           background: #ffffff;
           color: var(--color-ink-black);
           border: 1px solid var(--color-parchment-rule);
-          border-radius: 14px;
+          border-radius: 8px;
           box-shadow: 0 20px 48px -24px rgba(0,29,32,0.4);
         }
         .cookie-icon {

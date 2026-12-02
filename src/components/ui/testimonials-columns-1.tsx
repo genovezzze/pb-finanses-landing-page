@@ -2,6 +2,7 @@
 import React from 'react'
 import Image from 'next/image'
 import { motion } from 'motion/react'
+import { blurFor } from '@/lib/blur'
 
 export type Testimonial = {
   quote: string
@@ -35,7 +36,7 @@ export const TestimonialsColumn = (props: {
             <React.Fragment key={index}>
               {props.testimonials.map(({ quote, name, role, initials, photo }, i) => (
                 <div
-                  className="p-7 rounded-2xl border border-parchment-rule bg-canvas-white shadow-[0_14px_34px_-18px_rgba(12,10,7,0.18)] max-w-xs w-full"
+                  className="p-7 rounded-lg border border-parchment-rule bg-canvas-white shadow-[0_14px_34px_-18px_rgba(12,10,7,0.18)] max-w-xs w-full"
                   key={i}
                 >
                   <p className="font-body text-[15px] text-ink-black leading-relaxed">
@@ -44,7 +45,7 @@ export const TestimonialsColumn = (props: {
                   <div className="flex items-center gap-3 mt-5 pt-4 border-t border-parchment-rule">
                     {photo ? (
                       <Image
-                        src={photo}
+                        src={photo} {...blurFor(photo)}
                         alt={name}
                         width={40}
                         height={40}

@@ -144,7 +144,7 @@ export default function Process() {
                   background: 'rgba(255,255,255,0.04)',
                   padding: '28px 28px 36px',
                   height: '100%',
-                  borderRadius: 12,
+                  borderRadius: 8,
                   border: '1px solid rgba(255,255,255,0.07)',
                 }}
               >

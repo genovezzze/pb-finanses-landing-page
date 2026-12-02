@@ -2,6 +2,7 @@
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { Reveal } from '@/components/ui/reveal'
+import { blurFor } from '@/lib/blur'
 
 export default function Founder({ headerInBanner = false }: { headerInBanner?: boolean }) {
   const t = useTranslations('founder')
@@ -26,6 +27,7 @@ export default function Founder({ headerInBanner = false }: { headerInBanner?: b
           <Reveal variant="left">
             <Image
               src="/images/PBFinanses_LOGO_500.png"
+            loading="eager"
               alt="PB Finanses"
               width={500}
               height={270}
@@ -130,7 +132,7 @@ export default function Founder({ headerInBanner = false }: { headerInBanner?: b
               }}
             >
               <Image
-                src="/images/founder-agnese.jpg"
+                src="/images/founder-agnese.webp" {...blurFor("/images/founder-agnese.webp")}
                 alt="Agnese Pastare"
                 fill
                 sizes="(max-width: 768px) 100vw, 45vw"
@@ -168,7 +170,7 @@ export default function Founder({ headerInBanner = false }: { headerInBanner?: b
           text-decoration: none;
           cursor: pointer;
           padding: 12px 22px;
-          border-radius: 10px;
+          border-radius: 8px;
           box-shadow: 0 6px 16px -8px rgba(35,110,116,0.5);
           transition: background 0.22s ease, transform 0.22s cubic-bezier(0.16,1,0.3,1), box-shadow 0.22s ease;
         }
@@ -208,7 +210,7 @@ export default function Founder({ headerInBanner = false }: { headerInBanner?: b
           overflow-y: auto;
           background: var(--color-canvas-white);
           border-top: 3px solid var(--color-gilt);
-          border-radius: 16px;
+          border-radius: 8px;
           box-shadow: 0 40px 90px -30px rgba(12,10,7,0.5);
           padding: 40px 44px 44px;
         }

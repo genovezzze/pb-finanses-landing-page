@@ -7,8 +7,13 @@ import Industries from '@/components/sections/Industries'
 import Testimonials from '@/components/sections/Testimonials'
 import Insights from '@/components/sections/Insights'
 import { Reveal } from '@/components/ui/reveal'
+import { setRequestLocale } from 'next-intl/server'
 
-export default function HomePage() {
+export default function HomePage({ params }: { params: { locale: string } }) {
+  // The locale comes from generateStaticParams in the parent layout, so the
+  // homepage can be generated once at build time instead of on every request.
+  setRequestLocale(params.locale)
+
   return (
     <main className="home-page">
       <Hero />
@@ -41,8 +46,18 @@ export default function HomePage() {
       <style dangerouslySetInnerHTML={{ __html: `
         /* Only the homepage spacing rhythm is changed here. Components,
            grids, surfaces and content keep their existing design. */
+
+        /* Landing runs edge to edge: no 1200px column with empty margins,
+           just a side gutter so content never touches the screen edge. */
+        .home-page .section-wrap,
+        .home-page .insights-wrap,
+        .home-page .credentials-wrap {
+          max-width: none;
+          padding-left: clamp(20px, 3vw, 56px);
+          padding-right: clamp(20px, 3vw, 56px);
+        }
         .home-stats .stats-section {
-          padding: 28px 0 18px !important;
+          padding: 52px 0 26px !important;
         }
 
         .home-services #services {
@@ -69,6 +84,9 @@ export default function HomePage() {
           margin-bottom: 42px !important;
         }
 
+        /* Credentials run straight into the footer, no rule between them. */
+        main.home-page + footer { border-top: none !important; }
+
         .home-testimonials {
           margin-top: -1px;
         }
@@ -89,16 +107,16 @@ export default function HomePage() {
         }
 
         .home-credentials .credentials {
-          padding-top: 46px !important;
-          padding-bottom: 64px !important;
+          padding-top: 160px !important;
+          padding-bottom: 120px !important;
         }
         .home-credentials .credentials-title {
-          margin-bottom: 22px !important;
+          margin-bottom: 44px !important;
         }
 
         @media (max-width: 768px) {
           .home-stats .stats-section {
-            padding: 22px 0 14px !important;
+            padding: 38px 0 20px !important;
           }
           .home-services #services {
             padding-top: 56px !important;
@@ -121,8 +139,8 @@ export default function HomePage() {
             padding-bottom: 42px !important;
           }
           .home-credentials .credentials {
-            padding-top: 34px !important;
-            padding-bottom: 48px !important;
+            padding-top: 96px !important;
+            padding-bottom: 80px !important;
           }
         }
       ` }} />

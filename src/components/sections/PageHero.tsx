@@ -1,13 +1,10 @@
 'use client'
 import Image from 'next/image'
-import { useEffect, useRef } from 'react'
-import { BANNER_BLUR } from '@/lib/blur'
 
-const DEFAULT_BANNER = '/images/481015454_1556450015297497_8823412931938160365_n.jpg'
+const DEFAULT_BANNER = '/images/481015454_1556450015297497_8823412931938160365_n.webp'
 
 // Full-width page banner: eyebrow pill + title laid over a photo with a dark
-// scrim, matching the service detail pages. The copy drifts up and fades as the
-// page scrolls, the same light parallax used elsewhere.
+// scrim, matching the service detail pages.
 export default function PageHero({
   eyebrow,
   title,
@@ -16,6 +13,7 @@ export default function PageHero({
   imageScale = 1,
   imageOrigin = 'center',
   credit,
+  contentTop = false,
 }: {
   eyebrow: string
   title: string
@@ -24,31 +22,10 @@ export default function PageHero({
   imageScale?: number
   imageOrigin?: string
   credit?: string
+  /** Set the eyebrow and title at the top of the banner instead of the bottom,
+   *  for photos whose subject sits low in the frame. */
+  contentTop?: boolean
 }) {
-  const ref = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-
-    let raf = 0
-    const update = () => {
-      raf = 0
-      const p = Math.min(Math.max(window.scrollY / 360, 0), 1)
-      el.style.transform = `translateY(${-p * 10}px)`
-      el.style.opacity = String(1 - p)
-    }
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update)
-    }
-    update()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      if (raf) cancelAnimationFrame(raf)
-    }
-  }, [])
 
   return (
     <div className="page-hero">
@@ -58,8 +35,6 @@ export default function PageHero({
         fill
         priority
         sizes="100vw"
-        placeholder={BANNER_BLUR[image] ? 'blur' : 'empty'}
-        blurDataURL={BANNER_BLUR[image]}
         style={{
           objectFit: 'cover',
           objectPosition,
@@ -69,7 +44,7 @@ export default function PageHero({
       />
       <div className="page-hero-scrim" aria-hidden="true" />
       {credit && <span className="page-hero-credit">{credit}</span>}
-      <div ref={ref} className="page-hero-inner" style={{ willChange: 'transform, opacity' }}>
+      <div className={contentTop ? 'page-hero-inner is-top' : 'page-hero-inner'}>
         <span className="page-hero-eyebrow">{eyebrow}</span>
         <h1 className="page-hero-title">{title}</h1>
       </div>
@@ -85,6 +60,10 @@ export default function PageHero({
           /* Dark teal ground so the banner reads on-brand while the photo loads,
              instead of a grey flash from the white body under the scrim. */
           background: #001d20;
+        }
+        .page-hero-inner.is-top {
+          justify-content: flex-start;
+          padding-top: clamp(20px, 3vw, 40px);
         }
         .page-hero-scrim {
           position: absolute;

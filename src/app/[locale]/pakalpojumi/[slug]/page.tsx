@@ -90,7 +90,7 @@ export default async function ServiceDetailPage({
   const BANNERS: Record<string, { image: string; objectPosition?: string; imageScale?: number; imageOrigin?: string }> = {
     'biznesa-konsultacijas': chess,
     'finansu-planosana': { image: '/images/planosana-lauks.webp', objectPosition: 'center 55%' },
-    'start-up-risinajumi': { image: '/images/startup-flowers.jpg', objectPosition: 'center 72%' },
+    'start-up-risinajumi': { image: '/images/startup-flowers.webp', objectPosition: 'center 72%' },
     'gramatvedibas-pakalpojumi': { image: '/images/gramatvediba-birojs.webp', objectPosition: 'center 55%' },
     'nodoklu-konsultacijas': { image: '/images/nodokli-magones.webp', objectPosition: 'center 50%' },
   }

@@ -15,7 +15,7 @@ export default async function ContactRoute({
       <PageHero
         eyebrow={nav('contact')}
         title={c('title')}
-        image="/images/contact-restoration.jpg"
+        image="/images/contact-restoration.webp"
         objectPosition="center top"
         credit="Agnese Pastare"
       />

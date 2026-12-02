@@ -65,7 +65,7 @@ export default function Pricing({ headerInBanner = false }: { headerInBanner?: b
         {/* The two contract models */}
         <div className="pricing-plans">
           {plans.map((plan, i) => (
-            <Reveal key={plan.name} variant="up" duration={0.5} delay={i * 0.08}>
+            <Reveal key={plan.name} variant="up" duration={0.5} delay={i * 0.08} emphasis>
               <div className={`plan${plan.featured ? ' is-featured' : ''}`}>
                 <div className="plan-head">
                   <h3 className="plan-name">{plan.name}</h3>

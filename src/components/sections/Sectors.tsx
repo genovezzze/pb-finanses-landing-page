@@ -2,19 +2,13 @@
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
+import { blurFor } from '@/lib/blur'
 
 const SECTOR_IMAGES = [
   '/images/sector-jaunuznemumi.webp',
   '/images/sector-holdingi.webp',
   '/images/sector-starptautiskas.webp',
   '/images/sector-nvo.webp',
-]
-
-const SECTOR_ALTS = [
-  'Jaunuzņēmumi',
-  'Holdingi un korporācijas',
-  'Starptautiskas korporācijas',
-  'NVO, biedrības un nodibinājumi',
 ]
 
 export default function Sectors() {
@@ -68,7 +62,7 @@ export default function Sectors() {
                 background: 'var(--color-canvas-white)',
                 overflow: 'hidden',
                 height: '100%',
-                borderRadius: 12,
+                borderRadius: 8,
                 boxShadow: '0 1px 2px rgba(12,10,7,0.04)',
                 transition:
                   'opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1), box-shadow 0.45s cubic-bezier(0.16,1,0.3,1)',
@@ -78,10 +72,10 @@ export default function Sectors() {
               <div style={{ position: 'relative', width: '100%', aspectRatio: '16/9', overflow: 'hidden' }}>
                 {SECTOR_IMAGES[i] ? (
                   <Image
-                    src={SECTOR_IMAGES[i]}
-                    alt={SECTOR_ALTS[i]}
+                    src={SECTOR_IMAGES[i]} {...blurFor(SECTOR_IMAGES[i])}
+                    alt={item.title}
                     fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
+                    sizes="(max-width: 560px) calc(100vw - 40px), (max-width: 1040px) calc((100vw - 96px) / 2), 25vw"
                     style={{ objectFit: 'cover', transition: 'transform 0.6s cubic-bezier(0.16,1,0.3,1)' }}
                     className="sector-img"
                   />
@@ -157,8 +151,8 @@ export default function Sectors() {
 
       <style>{`
         #sectors-title, .sector-card {
-          opacity: 0;
-          transform: translateY(26px);
+          opacity: 1;
+          transform: none;
         }
         #sectors-title {
           transition: opacity .7s cubic-bezier(0.16,1,0.3,1), transform .7s cubic-bezier(0.16,1,0.3,1);

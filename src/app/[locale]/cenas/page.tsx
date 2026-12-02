@@ -46,12 +46,13 @@ export default async function PricingPage({
 }) {
   const { locale } = params
   const t = await getTranslations({ locale, namespace: 'pricing' })
+  const en = locale === 'en'
   return (
     <main>
       <PageHero
         eyebrow={t('eyebrow')}
         title={t('title')}
-        image="/images/pricing-documents-wide.jpg"
+        image="/images/pricing-documents-wide.webp"
         objectPosition="center 70%"
       />
 
@@ -64,25 +65,45 @@ export default async function PricingPage({
       <section className="konsult">
         <div className="section-wrap konsult-grid">
           <div className="konsult-text">
-            <p className="eyebrow">Konsultācija</p>
-            <h2 className="konsult-title">Pieteikties konsultācijai</h2>
-            <p>
-              Mūsu konsultācija nav bezmaksas, stundas likme ir 100 EUR (iespējamas atlaides).
-              Taču ir veids, kā par to faktiski nemaksāt
-            </p>
-            <p>
-              Ja pēc konsultācijas kļūstat par mūsu klientu un noslēdzat līgumu, kas ir spēkā vismaz
-              vienu gadu, samaksāto konsultācijas maksu atgriežam kā atlaidi no pirmā rēķina par
-              grāmatvedības pakalpojumiem
-            </p>
-            <p>
-              Tātad, ja mūsu pakalpojumi jums šķiet piemēroti, konsultācija jums neizmaksā neko.
-              Gribat pamēģināt, rakstiet uz info@pbfinanses.lv vai sazinieties sociālajos tīklos,
-              un parunāsim
-            </p>
+            <p className="eyebrow">{en ? 'Consultation' : 'Konsultācija'}</p>
+            <h2 className="konsult-title">{en ? 'Book a consultation' : 'Pieteikties konsultācijai'}</h2>
+            {en ? (
+              <>
+                <p>
+                  Our consultation is not free: the hourly rate is 100 EUR (discounts are possible).
+                  But there is a way not to pay for it at all
+                </p>
+                <p>
+                  If after the consultation you become our client and sign a contract for at least one
+                  year, we refund the consultation fee as a discount on your first invoice for
+                  accounting services
+                </p>
+                <p>
+                  So if our services suit you, the consultation costs you nothing. Want to try? Write to
+                  info@pbfinanses.lv or reach us on social media, and let&apos;s talk
+                </p>
+              </>
+            ) : (
+              <>
+                <p>
+                  Mūsu konsultācija nav bezmaksas, stundas likme ir 100 EUR (iespējamas atlaides).
+                  Taču ir veids, kā par to faktiski nemaksāt
+                </p>
+                <p>
+                  Ja pēc konsultācijas kļūstat par mūsu klientu un noslēdzat līgumu, kas ir spēkā vismaz
+                  vienu gadu, samaksāto konsultācijas maksu atgriežam kā atlaidi no pirmā rēķina par
+                  grāmatvedības pakalpojumiem
+                </p>
+                <p>
+                  Tātad, ja mūsu pakalpojumi jums šķiet piemēroti, konsultācija jums neizmaksā neko.
+                  Gribat pamēģināt, rakstiet uz info@pbfinanses.lv vai sazinieties sociālajos tīklos,
+                  un parunāsim
+                </p>
+              </>
+            )}
             <Tappable>
               <Link href={`/${locale}/kontakti`} className="konsult-btn">
-                Pieteikt konsultāciju
+                {en ? 'Book a consultation' : 'Pieteikt konsultāciju'}
               </Link>
             </Tappable>
           </div>
@@ -91,7 +112,7 @@ export default async function PricingPage({
             <div className="konsult-embed">
               <iframe
                 src="https://www.tiktok.com/embed/v2/7680849764703014146"
-                title="Cik maksā mūsu konsultācija?"
+                title={en ? 'How much does our consultation cost?' : 'Cik maksā mūsu konsultācija?'}
                 loading="lazy"
                 allow="encrypted-media; fullscreen; picture-in-picture"
                 allowFullScreen
@@ -145,7 +166,7 @@ export default async function PricingPage({
             font-size: 15px;
             font-weight: 600;
             padding: 13px 24px;
-            border-radius: 10px;
+            border-radius: 8px;
             text-decoration: none;
           }
           .konsult-media {
@@ -163,7 +184,7 @@ export default async function PricingPage({
             --embed-scale: 0.74;
             width: calc(325px * var(--embed-scale));
             height: calc(580px * var(--embed-scale));
-            border-radius: 12px;
+            border-radius: 8px;
             overflow: hidden;
             background: #000;
             box-shadow: 0 34px 70px -32px rgba(12,10,7,0.45);

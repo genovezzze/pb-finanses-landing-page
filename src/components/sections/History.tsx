@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
+import { blurFor } from '@/lib/blur'
 
 // Placeholder imagery per milestone - swap these for your own photos.
 const MILESTONE_IMAGES = [
@@ -86,7 +87,7 @@ export default function History() {
                   </div>
                   <div className="pin-image">
                     <Image
-                      src={MILESTONE_IMAGES[i % MILESTONE_IMAGES.length]}
+                      src={MILESTONE_IMAGES[i % MILESTONE_IMAGES.length]} {...blurFor(MILESTONE_IMAGES[i % MILESTONE_IMAGES.length])}
                       alt={m.title}
                       fill
                       sizes="(max-width: 900px) 100vw, 46vw"
@@ -166,7 +167,7 @@ export default function History() {
           position: relative;
           width: 100%;
           aspect-ratio: 4 / 3;
-          border-radius: 18px;
+          border-radius: 8px;
           overflow: hidden;
           box-shadow: 0 40px 80px -32px rgba(12,10,7,0.45);
         }

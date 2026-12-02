@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
+import { useLocale } from 'next-intl'
 import { Tappable } from '@/components/ui/tappable'
 
 /**
@@ -11,8 +12,8 @@ import { Tappable } from '@/components/ui/tappable'
  * breakdown the visitor leaves a contact, which is posted to /api/lead and on
  * to Brevo, where the warm-up automation takes over.
  *
- * Client-facing copy is Latvian by design, this page is the landing for
- * Latvian-language video traffic, so it is not wired through next-intl.
+ * Copy lives here rather than in next-intl: Latvian for the video traffic it
+ * was built for, plus an English set picked by locale for /en/tests.
  */
 
 type Option = { label: string; points: number; industry?: string }
@@ -87,6 +88,77 @@ const QUESTIONS: Question[] = [
   },
 ]
 
+// English version for /en/tests. Same ids, points and industry codes as the
+// Latvian set, so scoring and the data sent to Brevo do not change.
+const QUESTIONS_EN: Question[] = [
+  {
+    id: 'reports',
+    title: 'How often do you receive financial reports (cash flow, profit, expenses)?',
+    options: [
+      { label: 'Every month, clearly and on time', points: 0 },
+      { label: 'Once a quarter', points: 1 },
+      { label: 'Only at year end or on request', points: 2 },
+      { label: 'Practically never', points: 3 },
+    ],
+  },
+  {
+    id: 'clarity',
+    title: 'Do you understand your monthly financial result without extra explanation?',
+    options: [
+      { label: 'Yes, it is all clear', points: 0 },
+      { label: 'Partly, some things stay unclear', points: 1 },
+      { label: 'I rarely understand what is really going on', points: 2 },
+    ],
+  },
+  {
+    id: 'advice',
+    title: 'Does your accountant suggest, unprompted, how to legally save on tax or improve your finances?',
+    options: [
+      { label: 'Yes, they come with advice regularly', points: 0 },
+      { label: 'Only when I ask', points: 1 },
+      { label: 'Never, they just keep the books', points: 2 },
+    ],
+  },
+  {
+    id: 'penalties',
+    title: 'Have there been fines or late tax payments in the last 2 years?',
+    options: [
+      { label: 'No, never', points: 0 },
+      { label: 'Once or twice', points: 2 },
+      { label: 'Yes, several times', points: 3 },
+    ],
+  },
+  {
+    id: 'availability',
+    title: 'How quickly can you reach your accountant when you have an important question?',
+    options: [
+      { label: 'The same day', points: 0 },
+      { label: 'Within a few days', points: 1 },
+      { label: 'Hard to reach, long waits', points: 2 },
+    ],
+  },
+  {
+    id: 'growth',
+    title: 'Is your accounting ready for the company to grow (new deals, projects, employees)?',
+    options: [
+      { label: 'Yes, I am sure of it', points: 0 },
+      { label: 'I am not sure', points: 1 },
+      { label: 'No, I feel it is a bottleneck', points: 2 },
+    ],
+  },
+  {
+    id: 'industry',
+    title: 'Which industry do you work in?',
+    options: [
+      { label: 'Construction', points: 0, industry: 'Būvniecība' },
+      { label: 'IT / technology', points: 0, industry: 'IT' },
+      { label: 'Trade', points: 0, industry: 'Tirdzniecība' },
+      { label: 'Services', points: 0, industry: 'Pakalpojumi' },
+      { label: 'Other industry', points: 0, industry: 'Cita' },
+    ],
+  },
+]
+
 const MAX_SCORE = QUESTIONS.reduce(
   (sum, q) => sum + Math.max(...q.options.map((o) => o.points)),
   0,
@@ -99,8 +171,32 @@ type Verdict = {
   text: string
 }
 
-function verdictFor(score: number): Verdict {
+function verdictFor(score: number, en = false): Verdict {
   const ratio = score / MAX_SCORE
+  if (en) {
+    if (ratio <= 0.25) {
+      return {
+        key: 'green',
+        emoji: '🟢',
+        title: 'Green zone, your accounting works in your favour',
+        text: 'From your answers the basics look in order. Still, even a good system can hide places where a company pays more than it should. Leave your contact and we will send a personal check and a free consultation to make sure.',
+      }
+    }
+    if (ratio <= 0.55) {
+      return {
+        key: 'yellow',
+        emoji: '🟡',
+        title: 'Yellow zone, there is room to improve',
+        text: 'Several answers point to places where your accounting probably costs you more or creates risk. Leave your contact and we will send a personal analysis of where exactly you could save.',
+      }
+    }
+    return {
+      key: 'red',
+      emoji: '🔴',
+      title: 'Red zone, your accounting probably costs you too much',
+      text: 'Your answers suggest the company may be overpaying or taking on unnecessary risk. It can be fixed. Leave your contact and we will prepare a personal assessment and offer a free consultation to sort it out.',
+    }
+  }
   if (ratio <= 0.25) {
     return {
       key: 'green',
@@ -126,9 +222,11 @@ function verdictFor(score: number): Verdict {
 }
 
 export default function Quiz() {
-  const [step, setStep] = useState(0) // 0..QUESTIONS.length-1 = questions, then form
+  const en = useLocale() === 'en'
+  const QS = en ? QUESTIONS_EN : QUESTIONS
+  const [step, setStep] = useState(0) // 0..QS.length-1 = questions, then form
   const [answers, setAnswers] = useState<(Option | null)[]>(
-    () => QUESTIONS.map(() => null),
+    () => QS.map(() => null),
   )
   const [source, setSource] = useState('')
   const [submitting, setSubmitting] = useState(false)
@@ -143,7 +241,7 @@ export default function Quiz() {
     setSource(params.get('src') || params.get('utm_source') || '')
   }, [])
 
-  const answered = step < QUESTIONS.length
+  const answered = step < QS.length
   const score = useMemo(
     () => answers.reduce((sum, a) => sum + (a?.points ?? 0), 0),
     [answers],
@@ -152,8 +250,8 @@ export default function Quiz() {
     () => answers.find((a) => a?.industry)?.industry ?? '',
     [answers],
   )
-  const verdict = useMemo(() => verdictFor(score), [score])
-  const progress = Math.round((Math.min(step, QUESTIONS.length) / QUESTIONS.length) * 100)
+  const verdict = useMemo(() => verdictFor(score, en), [score, en])
+  const progress = Math.round((Math.min(step, QS.length) / QS.length) * 100)
 
   const pick = (option: Option) => {
     setAnswers((prev) => {
@@ -193,7 +291,7 @@ export default function Quiz() {
       if (!res.ok || !json.ok) throw new Error(json.error || 'failed')
       setDone(true)
     } catch {
-      setError('Neizdevās nosūtīt. Lūdzu, mēģini vēlreiz vai zvani +371 29 716 434.')
+      setError(en ? 'Sending failed. Please try again or call +371 29 716 434.' : 'Neizdevās nosūtīt. Lūdzu, mēģini vēlreiz vai zvani +371 29 716 434.')
     } finally {
       setSubmitting(false)
     }
@@ -213,11 +311,11 @@ export default function Quiz() {
         {answered && (
           <div className="quiz-step" key={step}>
             <p className="quiz-count">
-              {step + 1} / {QUESTIONS.length}
+              {step + 1} / {QS.length}
             </p>
-            <h2 className="quiz-q">{QUESTIONS[step].title}</h2>
+            <h2 className="quiz-q">{QS[step].title}</h2>
             <div className="quiz-options">
-              {QUESTIONS[step].options.map((option) => (
+              {QS[step].options.map((option) => (
                 <button
                   key={option.label}
                   type="button"
@@ -230,7 +328,7 @@ export default function Quiz() {
             </div>
             {step > 0 && (
               <button type="button" className="quiz-back" onClick={back}>
-                ← Atpakaļ
+                ← {en ? 'Back' : 'Atpakaļ'}
               </button>
             )}
           </div>
@@ -247,21 +345,23 @@ export default function Quiz() {
 
             <form className="quiz-form" onSubmit={handleSubmit}>
               <div className="quiz-row">
-                <input name="firstName" required placeholder="Vārds" className="quiz-input" />
-                <input name="lastName" required placeholder="Uzvārds" className="quiz-input" />
+                <input name="firstName" required placeholder={en ? 'First name' : 'Vārds'} className="quiz-input" />
+                <input name="lastName" required placeholder={en ? 'Last name' : 'Uzvārds'} className="quiz-input" />
               </div>
-              <input name="company" required placeholder="Uzņēmuma nosaukums" className="quiz-input" />
-              <input name="email" type="email" required placeholder="E-pasts" className="quiz-input" />
-              <input name="phone" type="tel" required placeholder="Tālrunis" className="quiz-input" />
+              <input name="company" required placeholder={en ? 'Company name' : 'Uzņēmuma nosaukums'} className="quiz-input" />
+              <input name="email" type="email" required placeholder={en ? 'Email' : 'E-pasts'} className="quiz-input" />
+              <input name="phone" type="tel" required placeholder={en ? 'Phone' : 'Tālrunis'} className="quiz-input" />
 
               <Tappable style={{ alignSelf: 'stretch' }}>
                 <button type="submit" className="quiz-submit" disabled={submitting} style={{ width: '100%' }}>
-                  {submitting ? 'Sūta...' : 'Saņemt personīgo analīzi'}
+                  {submitting ? (en ? 'Sending...' : 'Sūta...') : en ? 'Get my personal analysis' : 'Saņemt personīgo analīzi'}
                 </button>
               </Tappable>
               {error && <p className="quiz-error">{error}</p>}
               <p className="quiz-note">
-                Konsultācija 100 €, bezmaksas, ja kļūsti par klientu. Tavi dati netiek nodoti trešajām pusēm.
+                {en
+                  ? 'Consultation 100 €, free if you become a client. Your data is not shared with third parties.'
+                  : 'Konsultācija 100 €, bezmaksas, ja kļūsti par klientu. Tavi dati netiek nodoti trešajām pusēm.'}
               </p>
             </form>
           </div>
@@ -271,9 +371,11 @@ export default function Quiz() {
         {done && (
           <div className="quiz-thanks">
             <span className="quiz-emoji quiz-emoji--big">✓</span>
-            <h2 className="quiz-q">Paldies! Saņēmām tavas atbildes.</h2>
+            <h2 className="quiz-q">{en ? 'Thank you! We have received your answers.' : 'Paldies! Saņēmām tavas atbildes.'}</h2>
             <p className="quiz-result-text">
-              Sagatavosim personīgu izvērtējumu un sazināsimies tuvākajā laikā. Ja vēlies ātrāk, zvani{' '}
+              {en
+                ? 'We will prepare a personal assessment and be in touch soon. If you want it sooner, call '
+                : 'Sagatavosim personīgu izvērtējumu un sazināsimies tuvākajā laikā. Ja vēlies ātrāk, zvani '}
               <a href="tel:+37129716434">+371 29 716 434</a>.
             </p>
           </div>
@@ -296,7 +398,7 @@ export default function Quiz() {
           max-width: 640px;
           background: var(--color-canvas-white);
           border: 1px solid var(--color-parchment-rule);
-          border-radius: 20px;
+          border-radius: 8px;
           box-shadow: 0 40px 80px -40px rgba(12,10,7,0.32);
           padding: clamp(22px, 3vw, 34px);
         }
@@ -338,7 +440,7 @@ export default function Quiz() {
           color: var(--color-ink-black);
           background: var(--color-canvas-white);
           border: 1px solid var(--color-parchment-rule);
-          border-radius: 14px;
+          border-radius: 8px;
           padding: 18px 20px;
           cursor: pointer;
           transition: border-color .2s ease, background .2s ease, transform .2s cubic-bezier(.16,1,.3,1);
@@ -375,7 +477,7 @@ export default function Quiz() {
           line-height: 1.25;
           letter-spacing: -0.01em;
           padding: 12px 18px;
-          border-radius: 14px;
+          border-radius: 8px;
           margin-bottom: 14px;
         }
         .quiz-emoji { font-size: 22px; line-height: 1; }
@@ -410,7 +512,7 @@ export default function Quiz() {
           color: var(--color-ink-black);
           background: var(--color-canvas-white);
           border: 1px solid var(--color-parchment-rule);
-          border-radius: 10px;
+          border-radius: 8px;
           padding: 10px 13px;
           outline: none;
           transition: border-color .2s ease;
@@ -425,7 +527,7 @@ export default function Quiz() {
           color: #fff;
           background: var(--color-gilt);
           border: none;
-          border-radius: 10px;
+          border-radius: 8px;
           padding: 12px 20px;
           cursor: pointer;
           transition: background .2s ease, transform .2s cubic-bezier(.16,1,.3,1);

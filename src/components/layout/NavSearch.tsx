@@ -19,16 +19,16 @@ export default function NavSearch() {
 
   // Searchable destinations: sections, About submenu, individual services
   const index = useMemo<Entry[]>(() => {
-    const serviceItems = s.raw('items') as { name: string }[]
+    const serviceItems = s.raw('items') as { name: string; slug: string }[]
     return [
-      { label: t('services'), href: `/${locale}/pakalpojumi` },
+      { label: t('services'), href: `/${locale}/pakalpojumi/biznesa-konsultacijas` },
       { label: t('about'), href: `/${locale}/par-mums` },
       { label: t('aboutMenu.history'), href: `/${locale}/par-mums#history` },
       { label: t('aboutMenu.team'), href: `/${locale}/par-mums#team` },
       { label: t('aboutMenu.office'), href: `/${locale}/par-mums#office` },
       { label: t('insights'), href: `/${locale}/jaunumi` },
       { label: t('contact'), href: `/${locale}/kontakti` },
-      ...serviceItems.map((it) => ({ label: it.name, href: `/${locale}/pakalpojumi#services` })),
+      ...serviceItems.map((it) => ({ label: it.name, href: `/${locale}/pakalpojumi/${it.slug}` })),
     ]
   }, [t, s, locale])
 
@@ -94,7 +94,7 @@ export default function NavSearch() {
                 ref={inputRef}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Meklēt…"
+                placeholder={locale === 'en' ? 'Search…' : 'Meklēt…'}
                 className="nav-search-input"
               />
             </div>
@@ -163,7 +163,7 @@ export default function NavSearch() {
           gap: 10px;
           padding: 10px 12px;
           border: 1px solid var(--color-parchment-rule);
-          border-radius: 10px;
+          border-radius: 8px;
           color: var(--color-stone);
         }
         .nav-search-field:focus-within {

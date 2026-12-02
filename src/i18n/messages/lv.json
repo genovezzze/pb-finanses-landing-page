@@ -331,57 +331,29 @@
         "name": "Agita Puriņa",
         "role": "DNB bankas Ventspils filiāles direktore",
         "initials": "AP",
-        "photo": "/images/agita-purina.jpg",
+        "photo": "/images/agita-purina.webp",
         "quote": "Viņa prot gan motivēt komandu tālejošu mērķu sasniegšanai, gan pamanīt dažādus riskus uzreiz. Nepārvērtējama profesionālā pieeja un dziļas zināšanas finanšu jomā"
       },
       {
         "name": "Salvis Roga",
         "role": "Latvijas Tirdzniecības un rūpniecības kamera",
         "initials": "SR",
-        "photo": "/images/salvis-roga.jpg",
+        "photo": "/images/salvis-roga.webp",
         "quote": "Ļoti augsti vērtējam līdzšinējo sadarbību ar Agnesi Pastari. Nepārvērtējama ir ne tikai profesionālā pieeja, bet arī ieinteresētība par Latvijas uzņēmumu labklājību"
       },
       {
         "name": "Edgars Jansons",
         "role": "Uzņēmējs, LSF Holdings",
         "initials": "EJ",
-        "photo": "/images/edgars-jansons.jpg",
+        "photo": "/images/edgars-jansons.webp",
         "quote": "Ar Agnesi Pastari sadarbojos laikā, kad vadīju tranzītbiznesa kompāniju LSF Holdings, kopā panācām multimiljonu apgrozījumu. Agnesei pilnībā var uzticēties"
       },
       {
         "name": "Natālija Nudga",
         "role": "Ventspils Biznesa inkubatora vadītāja",
         "initials": "NN",
-        "photo": "/images/natalija-nudga.jpg",
+        "photo": "/images/natalija-nudga.webp",
         "quote": "Mēs vienmēr esam gatavi sadarbībai ar atvērtiem, komunikabliem un kompetentiem nozares speciālistiem. Pie tādiem noteikti pieder Agnese Pastare"
-      },
-      {
-        "name": "Mārtiņš Ozoliņš",
-        "role": "SIA Ozoliņš un partneri, valdes loceklis",
-        "initials": "MO",
-        "photo": "",
-        "quote": "Agnese Pastare mūs pārsteidza ar dziļu izpratni par nodokļu optimizāciju. Pateicoties viņas ieteikumiem, uzņēmums gadā ietaupa ievērojamu summu"
-      },
-      {
-        "name": "Ilze Krastiņa",
-        "role": "Tirdzniecības uzņēmuma īpašniece",
-        "initials": "IK",
-        "photo": "",
-        "quote": "PB Finanses komanda ir ārkārtīgi atbildīga un precīza. Mans uzņēmums strādā ar viņiem jau 7 gadus un nedomāju mainīt, šī ir uzticamākā finanšu komanda, ko zinu"
-      },
-      {
-        "name": "Jānis Bērziņš",
-        "role": "IT uzņēmuma dibinātājs",
-        "initials": "JB",
-        "photo": "",
-        "quote": "Kā tehnoloģiju uzņēmumam mums bija nepieciešams finanšu eksperts, kurš saprot starptautisko vidi. Agnese to nodrošina pilnīgi, atsaucīgi, precīzi un ar skatu nākotnē"
-      },
-      {
-        "name": "Sandra Liepiņa",
-        "role": "Nekustamo īpašumu attīstītāja",
-        "initials": "SL",
-        "photo": "",
-        "quote": "Sarežģītos darījumos PB Finanses bija mūsu uzticamais partneris. Viņu spēja ātri orientēties sarežģītās finanšu struktūrās ir patiesi iespaidīga"
       }
     ]
   },
@@ -458,45 +430,258 @@
   },
   "insights": {
     "title": "Jaunumi",
+    "eyebrow": "Raksti un aktualitātes",
+    "metaTitle": "Jaunumi | PB Finanses",
+    "metaDescription": "Raksti par nodokļiem, grāmatvedību un finanšu plānošanu no PB Finanses speciālistiem.",
     "all": "Visi raksti",
-    "readMore": "Lasīt vairāk",
     "items": [
       {
-        "date": "Janvāris 2026",
+        "slug": "birokratijas-mazinasana-csp",
+        "cover": "/images/news/csp-darba-grupa.webp",
+        "source": "https://www.linkedin.com/feed/update/urn:li:share:7508123591377309696/",
+        "date": "2026. gada 22. septembris",
+        "tag": "Birokrātijas mazināšana",
+        "readTime": "2 min. lasīšana",
+        "title": "Mazāk atskaišu uzņēmējiem: ko darba grupa jau panākusi ar CSP",
+        "excerpt": "No 2027. gada tiks slēgti septiņi statistikas pārskati, mazie uzņēmumi vairs netiks apsekoti, un divi pārskati tiks apvienoti vienā.",
+        "body": [
+          "Cik daudz laika tu pavadi, aizpildot atskaites valstij? Un cik reižu tev ir nācies iesniegt vienu un to pašu informāciju divām dažādām iestādēm?",
+          "Katram uzņēmējam šī ir pazīstama sāpe. Taču to var mainīt, un tieši to mēs šobrīd darām.",
+          "PB Finanses ir daļa no Valsts prezidenta izveidotās darba grupas Arņa Saukas vadībā, kuras mērķis ir mazināt birokrātiju un atskaišu slogu uzņēmējiem. Pie viena galda ar mums strādā VID, Latvijas Banka, Centrālā statistikas pārvalde un Latvijas Finieris.",
+          "Pagājušajā nedēļā PB Finanses tikās ar Centrālās statistikas pārvaldes pārstāvjiem, lai pārrunātu plānotās izmaiņas un praktiskos risinājumus atskaišu sloga mazināšanai. Tie nav tikai solījumi. Jau ir panākti konkrēti rezultāti.",
+          {
+            "h": "Ko tas nozīmēs uzņēmējiem tuvākajā laikā?"
+          },
+          {
+            "stats": [
+              {
+                "value": "7",
+                "label": "statistikas pārskati tiks slēgti no 2027. gada"
+              },
+              {
+                "value": "21",
+                "label": "pārskatā samazināsies iesniedzamo rādītāju skaits"
+              },
+              {
+                "value": "≤9",
+                "label": "darbinieki: šādi uzņēmumi vairs netiks apsekoti"
+              }
+            ]
+          },
+          {
+            "list": [
+              "Divi pārskati, “2-darbs” un “DDZ”, tiks apvienoti, lai viena un tā pati informācija nebūtu jāiesniedz divreiz.",
+              "“1-apgrozījums” pārskata iesniegšanas termiņš tiks pārcelts no mēneša 9. uz 15. datumu.",
+              "Tiks vienkāršota atskaišu sistēma grāmatvedības ārpakalpojumu sniedzējiem, kuri apkalpo daudzus uzņēmumus."
+            ]
+          },
+          {
+            "h": "Kāpēc mēs tajā iesaistāmies?"
+          },
+          "Jo grāmatvedis nav tikai tas, kurš kārto tavus skaitļus. Mēs ikdienā redzam, cik daudz laika uzņēmēji tērē atskaitēm un birokrātijai. Ja varam šo slogu mazināt ne tikai saviem klientiem, bet visiem Latvijas uzņēmējiem, mēs to darām.",
+          "Kura no šīm izmaiņām būtu visnoderīgākā tavam uzņēmumam?"
+        ],
+        "summary": [
+          "7 statistikas pārskati tiks slēgti no 2027. gada",
+          "Uzņēmumi ar līdz 9 darbiniekiem vairs netiks apsekoti",
+          "“2-darbs” un “DDZ” tiks apvienoti vienā pārskatā",
+          "“1-apgrozījums” termiņš būs 15., nevis 9. datums"
+        ]
+      },
+      {
+        "slug": "profesionala-izglitiba-kurzeme",
+        "cover": "/images/news/ltrk-izglitiba.webp",
+        "source": "https://www.linkedin.com/feed/update/urn:li:share:7483492125721083904/",
+        "date": "2026. gada 16. jūlijs",
+        "tag": "Darbaspēks",
+        "readTime": "2 min. lasīšana",
+        "title": "Uzņēmumiem trūkst speciālistu, un šo plaisu vairs nevar ignorēt",
+        "excerpt": "LTRK Kurzemes reģionālajā padomē par profesionālo izglītību: kā mācību programmas pietuvināt reālajām darba tirgus vajadzībām.",
+        "summary": [
+          "Kvalificētu darbinieku trūkums ierobežo uzņēmumu izaugsmi Kurzemē",
+          "Ventspils Tehnikums mācību saturu veido kopā ar uzņēmumiem",
+          "Prioritātes: automatizācija, robotika, dronu tehnoloģijas",
+          "Uzņēmēju iesaiste mācību programmās ir jāstiprina"
+        ],
+        "body": [
+          "Uzņēmumiem trūkst speciālistu. Taču profesionālās izglītības programmas ne vienmēr atbilst darba tirgus vajadzībām. Šo plaisu vairs nevar ignorēt.",
+          "15. jūlijā LTRK Kurzemes reģionālās padomes sēdē īpaša uzmanība tika pievērsta profesionālajai izglītībai un darbaspēka sagatavošanai.",
+          "Vairāki padomes locekļi uzsvēra, ka kvalificētu darbinieku trūkums kļūst par vienu no būtiskākajiem uzņēmējdarbības attīstības ierobežojumiem Kurzemē.",
+          "Ventspils Tehnikuma pārstāvji iepazīstināja ar sadarbību ar uzņēmumiem un darbu pie tā, lai mācību saturs arvien vairāk atbilstu darba tirgus vajadzībām.",
+          {
+            "h": "Kā prioritārie virzieni tika minēti"
+          },
+          {
+            "list": [
+              "automatizācija;",
+              "robotika;",
+              "dronu tehnoloģijas;",
+              "uzņēmēju iesaiste mācību programmu veidošanā."
+            ]
+          },
+          "Mērķis ir sagatavot darba tirgum nepieciešamos speciālistus un motivēt jauniešus pēc izglītības iegūšanas atgriezties strādāt Kurzemē.",
+          {
+            "h": "Risinājumi"
+          },
+          "Diskusijā kā risinājumi tika minēta ciešāka sadarbība starp skolām, profesionālās izglītības iestādēm, uzņēmumiem un pašvaldībām. Tāpat tika uzsvērta agrīna jauniešu iepazīstināšana ar profesijām un karjeras pasākumu nozīme.",
+          "Profesionālās izglītības programmas ne vienmēr atbilst uzņēmēju vajadzībām. Tāpēc uzņēmēju iesaiste darba tirgus veidošanā un mācību programmu attīstībā ir jāstiprina.",
+          "Uzņēmumu izaugsmei nepietiek tikai ar jaunām darba vietām. Ir nepieciešami arī cilvēki ar zināšanām un prasmēm, kas atbilst reālajām darba tirgus vajadzībām."
+        ]
+      },
+      {
+        "slug": "ventspils-majokli-darbaspeks",
+        "cover": "/images/news/ventspils-ltrk.webp",
+        "source": "https://www.linkedin.com/feed/update/urn:li:share:7483490974141239296/",
+        "date": "2026. gada 16. jūlijs",
+        "tag": "Reģionu attīstība",
+        "readTime": "2 min. lasīšana",
+        "title": "Darba vietas var radīt, bet cilvēki neatbrauks, ja nebūs kur dzīvot",
+        "excerpt": "LTRK Kurzemes reģionālajā padomē par Ventspils attīstību: kāpēc mājokļu pieejamība kļūst par uzņēmējdarbības jautājumu.",
+        "summary": [
+          "Ventspilī radītas vairāk nekā 2 000 jaunas darba vietas",
+          "Izaugsmi bremzē kvalificētu darbinieku trūkums",
+          "Mājokļu pieejamība kļūst par uzņēmējdarbības instrumentu",
+          "Reģionam vajag visu ekosistēmu, ne tikai jaunas ēkas"
+        ],
+        "body": [
+          "Darba vietas var radīt. Bet cilvēki neatbrauks, ja viņiem nebūs kur dzīvot. Tieši šeit sākas reģiona īstā konkurētspēja.",
+          "LTRK Kurzemes reģionālās padomes sēdē iepazināmies ar Ventspils valstspilsētas un Ventspils novada attīstības plāniem un diskutējām par to, kas uzņēmumiem patiesībā nepieciešams izaugsmei.",
+          {
+            "h": "Ventspilī pēdējos gados ir paveikts daudz"
+          },
+          {
+            "stats": [
+              {
+                "value": "20+",
+                "label": "jaunas rūpnīcas"
+              },
+              {
+                "value": "2 000+",
+                "label": "jaunas darba vietas"
+              },
+              {
+                "value": "50 000 m²",
+                "label": "ražošanas telpu"
+              },
+              {
+                "value": "€50 milj.+",
+                "label": "piesaistītas investīcijas"
+              }
+            ]
+          },
+          "Tie ir spēcīgi rezultāti. Taču ar jaunām ēkām un infrastruktūru vien nepietiek.",
+          "Uzņēmēji arvien biežāk saskaras ar citu problēmu - kvalificētu darbinieku trūkumu. Uzņēmums var būt gatavs augt, investēt un radīt jaunas darba vietas, bet attīstība apstājas, ja reģionā nav nepieciešamo speciālistu vai viņiem nav pieejama piemērota dzīvesvieta.",
+          "Tāpēc mājokļu pieejamība vairs nav tikai sociāls jautājums. Tā kļūst par uzņēmējdarbības attīstības instrumentu.",
+          {
+            "h": "Lai piesaistītu jaunus uzņēmumus un darbiniekus, nepieciešama visa ekosistēma"
+          },
+          {
+            "list": [
+              "mūsdienīgas ražošanas telpas un infrastruktūra;",
+              "kvalitatīva profesionālā un augstākā izglītība;",
+              "pieejami mājokļi;",
+              "sakārtota pilsētvide;",
+              "regulāra sadarbība starp uzņēmējiem un pašvaldību."
+            ]
+          },
+          "Manuprāt, reģiona konkurētspēju nosaka ne tikai tas, cik daudz darba vietu mēs spējam izveidot, bet arī tas, vai cilvēki vēlas šeit pārcelties, dzīvot un veidot savu nākotni.",
+          "Ventspils piemērs parāda, ka ilgtermiņa attīstība sākas ar vidi, kurā ieguvēji ir gan uzņēmumi, gan cilvēki."
+        ]
+      },
+      {
+        "slug": "digitalizacija-aml-slogs",
+        "cover": "/images/news/kurekss-digitalizacija.webp",
+        "source": "https://www.linkedin.com/feed/update/urn:li:share:7483487510711676929/",
+        "date": "2026. gada 16. jūlijs",
+        "tag": "Digitalizācija",
+        "readTime": "2 min. lasīšana",
+        "title": "Uzņēmumi digitalizējas, bet AML pārbaudes var ilgt pat sešus mēnešus",
+        "excerpt": "LTRK Kurzemes reģionālajā padomē par tendencēm grāmatvedībā un nodokļos: tehnoloģijas ietaupa laiku, administratīvais slogs to atņem.",
+        "summary": [
+          "PB Finanses digitalizē procesus ar mākslīgā intelekta risinājumiem",
+          "AML pārbaudes atsevišķos gadījumos ilgst līdz 6 mēnešiem",
+          "Diskutējām par jaunākajiem tiesu spriedumiem nodokļu jomā",
+          "Vajag skaidrus, samērīgus un prognozējamus noteikumus"
+        ],
+        "body": [
+          "Uzņēmumi digitalizē procesus, lai strādātu ātrāk. Tikmēr AML pārbaudes atsevišķos gadījumos var ilgt pat sešus mēnešus.",
+          "15. jūlijā piedalījos LTRK Kurzemes reģionālās padomes sēdē SIA “KUREKSS”, kur dalījos ar aktuālajām tendencēm grāmatvedības un nodokļu jomā.",
+          {
+            "h": "Digitalizācija ar mākslīgo intelektu"
+          },
+          "PB Finanses esam uzsākuši uzņēmuma procesu digitalizācijas projektu, izmantojot mākslīgā intelekta risinājumus. Digitalizējam procesus, lai mazinātu manuālo darbu, efektīvāk izmantotu komandas laiku un vairāk uzmanības veltītu klientiem.",
+          {
+            "h": "Administratīvais slogs turpina pieaugt"
+          },
+          "Vienlaikus redzam pretēju tendenci - administratīvais slogs turpina pieaugt.",
+          {
+            "stats": [
+              {
+                "value": "6 mēn.",
+                "label": "var ilgt AML pārbaudes atsevišķos gadījumos"
+              }
+            ]
+          },
+          "AML pārbaudes kļūst ilgākas un administratīvi sarežģītākas, atsevišķos gadījumos sasniedzot pat sešu mēnešu ilgumu.",
+          "Sēdē runāju arī par jaunākajiem tiesu spriedumiem nodokļu jomā un Finanšu ministrijas iecerēm par fizisku personu savstarpēji sniegto pakalpojumu aplikšanu ar nodokļiem. Būtisks ir jautājums par godīgu konkurenci, jo uzņēmumiem salīdzinājumā ar fiziskām personām jāizpilda ievērojami vairāk prasību.",
+          "Digitalizācija palīdz uzņēmumiem strādāt efektīvāk. Taču vienlaikus nepieciešami arī skaidri, samērīgi un prognozējami noteikumi.",
+          "Pretējā gadījumā tehnoloģijas ietaupīto laiku uzņēmumi atkal iztērē administratīvo prasību izpildei.",
+          "Paldies LTRK Kurzemes nodaļai un Kurekss SIA par vērtīgo diskusiju!",
+          "Vai arī jūsu uzņēmumā administratīvais slogs pieaug ātrāk nekā procesu efektivitāte?"
+        ]
+      },
+      {
+        "slug": "mikrouznemumu-nodoklis-mun",
+        "cover": "/images/news/ltrk-mvu-mun.webp",
+        "source": "https://www.linkedin.com/feed/update/urn:li:share:7480252545928495104/",
+        "date": "2026. gada 7. jūlijs",
         "tag": "Nodokļi",
-        "title": "Nodokļu izmaiņas 2026, kas jāzina katra uzņēmuma vadītājam",
-        "excerpt": "Jaunais gads ienāk ar virkni nodokļu grozījumu, kas ietekmē gan darba devējus, gan individuālos uzņēmējus",
-        "readTime": "4 min. lasīšana"
-      },
-      {
-        "date": "Decembris 2025",
-        "tag": "Finanšu direktors",
-        "title": "Finanšu direktors ārpakalpojumā, vai tas ir izdevīgi mazajam biznesam?",
-        "excerpt": "Izanalizējam, kad finanšu direktors ārpakalpojumā atmaksājas un ko tas sniedz uzņēmumiem ar 5 līdz 50 darbiniekiem",
-        "readTime": "6 min. lasīšana"
-      },
-      {
-        "date": "Novembris 2025",
-        "tag": "Start-up",
-        "title": "Start-up dibināšanas 7 biežākās kļūdas Latvijā",
-        "excerpt": "No uzņēmuma formas izvēles līdz PVN reģistrācijai, kļūdas, kas var maksāt ļoti dārgi",
-        "readTime": "5 min. lasīšana"
-      },
-      {
-        "date": "Oktobris 2025",
-        "tag": "Gada pārskats",
-        "title": "Gada pārskats 2025, termiņi, ko vērts atzīmēt kalendārā jau tagad",
-        "excerpt": "Kad sākt gatavoties, kādi dokumenti jāsavāc un kāpēc decembris ir pēdējais brīdis kļūdu labošanai",
-        "readTime": "3 min. lasīšana"
-      },
-      {
-        "date": "Septembris 2025",
-        "tag": "Algas",
-        "title": "Minimālā alga un darbaspēka nodokļi, ko ielikt nākamā gada budžetā",
-        "excerpt": "Aprēķinām, cik reāli maksā viens darbinieks, un kā izmaiņas ietekmē mazus un vidējus uzņēmumus",
-        "readTime": "4 min. lasīšana"
+        "readTime": "2 min. lasīšana",
+        "title": "Vienkāršāka nodokļu sistēma bez jauna nodokļu režīma: kā attīstīt MUN",
+        "excerpt": "LTRK Mazo un vidējo uzņēmumu padomē par mikrouzņēmumu nodokli: kāpēc gudrāk ir pilnveidot to, kas jau darbojas.",
+        "summary": [
+          "Esošais MUN režīms ir labs pamats, ko attīstīt",
+          "Ieņēmumu konts bankā varētu automātiski reģistrēt MUN maksātāju",
+          "80% no MUN jau tagad aiziet sociālajai apdrošināšanai",
+          "Mazāka ēnu ekonomika sākas ar vienkāršākiem procesiem"
+        ],
+        "body": [
+          "Vai nodokļu sistēmu var padarīt vienkāršāku, neveidojot jaunu nodokļu režīmu?",
+          "Šodien piedalījos LTRK Mazo un vidējo uzņēmumu padomes sēdē, kur diskutējām par plānotajiem grozījumiem mikrouzņēmumu nodokļa regulējumā.",
+          "Diskusijā dalījos ar savu redzējumu, kas balstīts ikdienas darbā ar uzņēmējiem un grāmatvedības procesiem.",
+          {
+            "h": "Attīstīt esošo MUN, nevis veidot jaunu režīmu"
+          },
+          "Manuprāt, esošais mikrouzņēmumu nodokļa režīms ir labs pamats, ko attīstīt. Lielākais ieguvums būtu nevis jauna nodokļu režīma izveide, bet gan esošā MUN padarīšana vienkāršāk lietojama un pieejamāka.",
+          "Viens no praktiskiem risinājumiem būtu saimnieciskās darbības ieņēmumu konta plašāka izmantošana. Atverot šādu kontu bankā, persona vienlaikus automātiski tiktu reģistrēta kā MUN maksātājs. Banka nodotu nepieciešamo informāciju VID, un nodokļu administrēšana notiktu atbilstoši jau esošajam MUN regulējumam. Tas būtiski mazinātu birokrātiju, vienlaikus saglabājot uzņēmējiem pazīstamu un pārbaudītu sistēmu.",
+          {
+            "h": "Mīts: MUN neveido sociālās garantijas"
+          },
+          "Diskusijā vēlējos kliedēt arī vienu bieži dzirdētu mītu - ka MUN neveido sociālās garantijas. Tā nav.",
+          {
+            "stats": [
+              {
+                "value": "80%",
+                "label": "no samaksātā MUN tiek novirzīti valsts sociālās apdrošināšanas obligātajām iemaksām"
+              },
+              {
+                "value": "20%",
+                "label": "no samaksātā MUN tiek novirzīti iedzīvotāju ienākuma nodoklim"
+              }
+            ]
+          },
+          "Tieši tāpēc, vērtējot jebkādas izmaiņas, ir svarīgi analizēt ne tikai administratīvo vienkāršību, bet arī ietekmi uz sociālo aizsardzību ilgtermiņā.",
+          "Esmu pārliecināta, ka ceļš uz mazāku ēnu ekonomiku ir vienkāršāki procesi, nevis arvien jauni nodokļu režīmi. Gudrāk ir pilnveidot to, kas jau darbojas, padarot legālu uzņēmējdarbību cilvēkiem maksimāli vienkāršu.",
+          "Paldies LTRK par iespēju diskutēt un kopīgi meklēt praktiskus risinājumus Latvijas mazajiem uzņēmējiem."
+        ]
       }
-    ]
+    ],
+    "back": "Visi jaunumi",
+    "source": "Publikācija LinkedIn",
+    "summaryTitle": "Galvenais",
+    "moreTitle": "Lasiet arī citus mūsu rakstus",
+    "readMore": "Lasīt rakstu",
+    "filterAll": "Visi"
   },
   "faq": {
     "title": "Biežāk uzdotie jautājumi",
@@ -534,7 +719,7 @@
     "cta": "Pieteikties konsultācijai",
     "phone": "+371 29716434",
     "email": "info@pbfinanses.lv",
-    "address": "Lielais prospekts 54-9, Ventspils, LV-3601",
+    "address": "Tirgus iela 5, Ventspils, LV-3601",
     "languages": "LV · RU · EN",
     "labels": {
       "phone": "TELEFONS",
@@ -553,8 +738,8 @@
       "success": "Paldies! Jūsu e-pasta klients tagad atvērsies, lai nosūtītu pieprasījumu"
     },
     "hours": "Darba dienās no 9.00 līdz 17.00, birojs vienmēr atvērts",
-    "bankName": "Swedbank AS",
-    "iban": "IBAN: LV__ HABA ____ ____ ____ _ (norādīt)"
+    "bankName": "Luminor Bank, Latvijas filiāle",
+    "iban": "SWIFT: RIKOLV2X · Konts: LV51RIKO0002013222256"
   },
   "footer": {
     "tagline": "Finanšu pārvaldība, tā ir māksla",
@@ -562,9 +747,20 @@
       "services": "Pakalpojumi",
       "about": "Par kompāniju",
       "insights": "Jaunumi",
+      "contact": "Kontakti",
+      "pricing": "Cenas",
+      "clients": "Klienti",
+      "privacy": "Privātuma politika"
+    },
+    "copyright": "© 2026 PB Finanses. Visas tiesības aizsargātas",
+    "cols": {
+      "services": "Pakalpojumi",
+      "company": "Kompānija",
       "contact": "Kontakti"
     },
-    "copyright": "© 2026 PB Finanses. Visas tiesības aizsargātas"
+    "hours": "Darba laiks",
+    "languages": "Valodas",
+    "map": "Skatīt kartē"
   },
   "partners": {
     "label": "Strādājam ar uzticamiem rīkiem un platformām"
@@ -582,7 +778,7 @@
     "sections": [
       {
         "h": "Pārzinis",
-        "p": "Jūsu personas datu pārzinis ir SIA \"PB Finanses\", reģ. Nr. 41203042116, adrese: Lielais prospekts 54-9, Ventspils, LV-3601. E-pasts: info@pbfinanses.lv, tālrunis: +371 29716434."
+        "p": "Jūsu personas datu pārzinis ir SIA \"PB Finanses\", reģ. Nr. 41203042116, adrese: Tirgus iela 5, Ventspils, LV-3601. E-pasts: info@pbfinanses.lv, tālrunis: +371 29716434."
       },
       {
         "h": "Kādus datus mēs apstrādājam",

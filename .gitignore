@@ -32,3 +32,6 @@ next-env.d.ts
 public/videos/*
 # ...but ship the web-optimised consultation clip so it deploys with the site
 !public/videos/konsultacija-web.mp4
+
+# full-size originals of public/images, kept locally before compression
+/_image-originals/

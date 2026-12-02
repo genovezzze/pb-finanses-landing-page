@@ -55,7 +55,7 @@ export default function Office() {
               style={{
                 background: 'var(--color-canvas-white)',
                 border: '1px solid var(--color-parchment-rule)',
-                borderRadius: 12,
+                borderRadius: 8,
                 padding: '36px 40px',
                 display: 'flex',
                 flexDirection: 'column',

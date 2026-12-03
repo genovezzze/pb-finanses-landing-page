@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useLocale } from 'next-intl'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { Tappable } from '@/components/ui/tappable'
 import { blurFor } from '@/lib/blur'
 
@@ -12,10 +12,8 @@ const TEAM_PHOTO = '/images/team-hero.webp'
 export default function Hero() {
   const locale = useLocale()
   const en = locale === 'en'
-  const heroRef = useRef<HTMLElement>(null)
   const copyRef = useRef<HTMLDivElement>(null)
   const mediaRef = useRef<HTMLDivElement>(null)
-  const [inView, setInView] = useState(false)
 
   // Fade the hero copy up and out as the page scrolls past it, matching the
   // service-page banners. Applied to the wrapper so it does not fight the
@@ -51,22 +49,8 @@ export default function Hero() {
     }
   }, [])
 
-  // One observer for the whole section rather than one per element: the pieces
-  // are staggered in CSS instead. Keeping the switch on a single, full-height
-  // element is also what stops the reveal from flickering at the threshold.
-  useEffect(() => {
-    const el = heroRef.current
-    if (!el) return
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => setInView(e.isIntersecting)),
-      { threshold: 0.15 },
-    )
-    io.observe(el)
-    return () => io.disconnect()
-  }, [])
-
   return (
-    <section id="hero" className={`photo-hero${inView ? ' is-in' : ''}`} ref={heroRef}>
+    <section id="hero" className="photo-hero">
       {/* The photograph is the hero and the LCP element, so it is a priority
           next/image (preloaded, AVIF/WebP, responsive) rather than a CSS
           background. Parallax rides on object-position via a CSS var. */}
@@ -132,11 +116,7 @@ export default function Hero() {
           inset: 0;
           background-color: var(--hero-ground);
           overflow: hidden;
-          transform: scale(1.06);
-          opacity: 0;
-          transition: opacity 1.2s ease, transform 6s cubic-bezier(.16,1,.3,1);
         }
-        .photo-hero.is-in .photo-hero-media { opacity: 1; transform: scale(1); }
 
         /* Two washes: one across the copy side, one along the bottom. Together
            they carry the text at AA contrast over a bright, busy photograph
@@ -166,17 +146,17 @@ export default function Hero() {
           bottom: 18%;
           width: min(620px, 52%);
         }
-        .photo-hero-title,
-        .photo-hero-sub,
-        .photo-hero-actions {
-          opacity: 0;
-          transform: translateY(20px);
-          transition: opacity .9s cubic-bezier(.16,1,.3,1),
-                      transform .9s cubic-bezier(.16,1,.3,1);
-        }
-        .photo-hero.is-in .photo-hero-title { opacity: 1; transform: none; transition-delay: .2s; }
-        .photo-hero.is-in .photo-hero-sub { opacity: 1; transform: none; transition-delay: .34s; }
-        .photo-hero.is-in .photo-hero-actions { opacity: 1; transform: none; transition-delay: .46s; }
+        /* Entrance runs in pure CSS the moment the page is shown (the load
+           gate in the layout lifts html.img-wait once the photo is in), so it
+           never waits for the JavaScript bundle. The photo itself is never
+           transparent: it only settles from a slight zoom, so there is no
+           dark frame before it appears. */
+        @keyframes heroZoom { from { transform: scale(1.06); } to { transform: scale(1); } }
+        @keyframes heroUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+        html:not(.img-wait) .photo-hero-media { animation: heroZoom 6s cubic-bezier(.16,1,.3,1) both; }
+        html:not(.img-wait) .photo-hero-title { animation: heroUp .9s cubic-bezier(.16,1,.3,1) .2s both; }
+        html:not(.img-wait) .photo-hero-sub { animation: heroUp .9s cubic-bezier(.16,1,.3,1) .34s both; }
+        html:not(.img-wait) .photo-hero-actions { animation: heroUp .9s cubic-bezier(.16,1,.3,1) .46s both; }
 
         .photo-hero-title {
           margin: 0;
@@ -232,9 +212,7 @@ export default function Hero() {
           .photo-hero-title,
           .photo-hero-sub,
           .photo-hero-actions {
-            opacity: 1;
-            transform: none;
-            transition: none;
+            animation: none !important;
           }
         }
 
